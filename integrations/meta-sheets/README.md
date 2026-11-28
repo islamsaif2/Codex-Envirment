@@ -20,7 +20,7 @@ Output is **Raw Ga4 & Meta Ads Data!AM:AS**, with headers in row 2 and newest ro
 | AR | Platform | publisher_platform |
 | AS | Placement | platform_position |
 
-Purchase aliases are alternatives, not summed, to avoid counting the same purchase twice. Missing optional actions remain blank; reported zero values remain zero. Raw platform/placement identifiers use readable names where known; new identifiers are preserved as text. Currency comes from the selected account; EGP is displayed with E£. Queries are at account level with publisher_platform/platform_position breakdowns and explicit **7-day click attribution only**, excluding view-through. Account/ad-set unified attribution does not override this window. No country filter is added. Meta API restrictions can affect comparison with another connector's results.
+Purchase aliases are alternatives, not summed, to avoid counting the same purchase twice. Missing optional actions remain blank; reported zero values remain zero. Raw platform/placement identifiers use readable names where known; new identifiers are preserved as text. Currency comes from the selected account; EGP is displayed with E£. Queries are at account level with publisher_platform/platform_position breakdowns. **7-day click only** remains the default, excluding view-through; the attribution dropdown now allows other Meta API windows. Explicit conversions read the selected window's returned field, never silently substituting Meta's ad-set-default total. No country filter is added. Meta API restrictions can affect comparison with another connector's results.
 
 ## One-time Meta app connection
 
@@ -48,7 +48,7 @@ The entry point checks that all existing Google project permissions have been gr
 
 - AO10: ad account ID, stored as text; AO11: validated currency; AO12: Facebook login link/status; AO13: callback URL; AO14: **Reconnect Facebook** checkbox.
 - AO16: export tab; AO17: AM:AS; AO18: header 2; AO19: first data 3.
-- AO22: refresh interval (1, 2, 4, 6, 8 or 12 hours); AO23: one previous day; AO24: account timezone; AO25: **7-day click**.
+- AO22: refresh interval (1, 2, 4, 6, 8 or 12 hours); AO23: one previous day; AO24: account timezone; AO25: attribution dropdown, default **7-day click**.
 - AO27: run function; AO30: last complete cycle; AO31: progress/error; AO32: provisional-data reminder.
 
 After changing the interval, run syncMetaPlatforms to apply it immediately; otherwise the next old scheduled run applies it.
@@ -66,3 +66,34 @@ A shared script lock avoids overlapping automations. A saved cycle and a per-day
 Run **node --test integrations/meta-sheets/test/importer.test.mjs** from the dashboard repository. Sixteen local tests cover numeric conversion, missing/zero actions, purchase alias deduplication, exact-day requests, pagination, interrupted downloads, AM:AS-only atomic publication, history preservation, account selection, OAuth state, sheet credential configuration, explicit 7-day click values, ID parsing, guarded account switching and credential-safe errors. Google-side installation, Meta OAuth, selected-account validation, today's/yesterday's export and the four-hour trigger passed. An independent Ads Manager reconciliation has not been performed. Switching to another live account is tested with mocks, preserving the current Ultramedix connection.
 
 References: [Meta authorization](https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization), [login flow](https://developers.facebook.com/documentation/facebook-login/guides/advanced/manual-flow), [Insights API](https://developers.facebook.com/docs/graph-api/reference/adaccount/insights), [Google OAuth callback pattern](https://github.com/googleworkspace/apps-script-oauth2).
+
+## Daily ad performance
+
+**Daily.gs** is installed as **MetaDailyImporter.gs**, alongside the platform importer. Run only **syncMetaDaily** for setup, manual refresh, scheduled execution or continuation. It shares the existing Meta App Connection credentials and the installing user's Facebook authorization; it does not require a second Meta app or a pasted token.
+
+Settings are in **Automation Settings!AT:AU**, styled like the adjacent sections. Daily account ID **AU10** is independent of the platforms account ID. The default is the currently connected Ultra Medix account. Output is **Raw Ga4 & Meta Ads Data!A:AF**: row 2 headers, data from row 3, dates descending. The first 30 columns match the requested example; **AE = Frequency** (Meta's ad/day frequency, not a sum across dates) and **AF = Video length** (seconds, when accessible). Daily IDs are written as strings to preserve all 18 digits. Only A:AF is rewritten; adjacent exports are untouched and no complete spreadsheet rows are inserted.
+
+The daily cycle refreshes **today and yesterday every 4 hours** in the ad account's timezone. It retains older rows and repairs dates missed since installation. Complete API pages, creative details and validation are required before a day is published atomically with its completion ledger. A watchdog, a saved cycle, bounded retries and a single continuation trigger recover interrupted runs. Creative metadata is cached as each ad finishes, allowing later runs to reuse completed detail reads. Meta v26+ removed the root `ids` query, so this importer reads individual authorized ad/video nodes instead.
+
+Delivery labels and creative details are **current at sync time**, not reconstructed historical status. A video length is used only when the creative exposes one unambiguous video ID and its length is accessible. Static ads, inaccessible video objects and multi-video creatives remain blank. No length is estimated from watch time, and no additional Page permissions are granted automatically. Missing optional metrics stay blank; reported zeros remain zero.
+
+| Operation | Platforms | Daily performance |
+|---|---|---|
+| Run function | syncMetaPlatforms | syncMetaDaily |
+| Ad account ID | AO10 | AU10 |
+| Reconnect Facebook checkbox | AO14 | AU14 |
+| Generated Facebook login link | AO12 | AU12 |
+| Attribution choice | AO25 | AU25 |
+| Manual clear before switching account | AM3:AS | A3:AF |
+
+Checking Reconnect and running the matching function generates a fresh login link; open it and choose **Log into another account** on Facebook to change the login. Both exports share that login. Changing only an ad account ID does not require reconnecting if the current Facebook authorization already has reporting access. The script never deletes one account's history to switch to another: the user clears the relevant data block themselves, keeping row 2 and every other column.
+
+Both attribution dropdowns list the v27 Insights API's individual windows/models, including click, view, engaged-view, default, data-driven, incremental, SKAN and sequenced variants. Availability depends on the account, campaign and breakdown; unsupported selections can fail or have unavailable values. These choices change **reporting**, not campaign delivery/optimization settings. Choose a window and run the matching function to refresh today/yesterday immediately. Earlier rows retain their previous attribution, so historical periods can intentionally contain different reporting windows. Inline metrics use their reported totals; explicit conversion metrics use the chosen attribution field. Separate attribution-window totals are never added together.
+
+Live daily cycles passed on **2026-11-28**, including the v27-compatible detail reader. Frequency, current delivery and creative URLs were verified; unavailable video lengths are identified in AU32. An older 144-row sample remained unchanged after daily publication. The single daily trigger was inspected at **Every 4 hours**. Both old SyncWith schedules/settings are left for the user to manage.
+
+Run **node --test integrations/meta-sheets/test/importer.test.mjs integrations/meta-sheets/test/daily.test.mjs tests/creative-discovery.test.mjs**. The 27 checks cover conversion attribution, zero/missing data, native dates, identifier precision, publication boundaries, video-source ambiguity, metadata caching inputs, pagination, interrupted downloads, account-switch protection and creative discovery.
+
+## Creative Analysis coverage fix
+
+The dashboard already detects creatives dynamically by Ad ID; the missing ads were hidden by the default **Active ads** filter. A live comparison found 18 recent ads in both the raw sheet and report API, while that filter showed 12. Selecting **All ads** immediately exposed the missing White Friday videos. The permanent default is now **All ads**, with explicit matching-ad and visible-card counts. Pagination still uses Load more creatives; date, search and status filters remain available. The canonical release and the launcher checkout were updated and tested on localhost:10000. The current business and host were retained.
