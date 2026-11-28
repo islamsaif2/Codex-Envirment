@@ -1,6 +1,6 @@
 /** Meta platforms importer. Install beside GA4EgyptImporter.gs; run syncMetaPlatforms. */
 var MP4_ = Object.freeze({
-  appId: '1692565939119813', apiVersion: 'v27.0', handler: 'syncMetaPlatforms',
+  apiVersion: 'v27.0', handler: 'syncMetaPlatforms',
   configKey: 'META_PLATFORMS_CONFIG_V1', tokenKey: 'META_PLATFORMS_AUTH_V1', stateKey: 'META_PLATFORMS_LOGIN_V1', jobKey: 'META_PLATFORMS_JOB_V1',
   spreadsheetId: '1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E', sheetId: 1312404467,
   headers: ['Day', 'Amount spent', 'CTR (link click-through rate)', 'Landing page views', 'Purchases', 'Platform', 'Placement']
@@ -8,33 +8,41 @@ var MP4_ = Object.freeze({
 
 /** Setup, manual refresh, recurring refresh and recovery use this one entry point. */
 function syncMetaPlatforms(event) {
+  // The OAuth callback cannot show Google's consent screen. Complete any
+  // missing Google permissions in the editor before opening Facebook login.
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
   var props = PropertiesService.getUserProperties(), lock = LockService.getScriptLock(), config;
   if (!lock.tryLock(20000)) { config = ga4ReadJson_(props, MP4_.configKey) || {}; mp4Continue_(config, props, 120000); return; }
   try {
     config = ga4ReadJson_(props, MP4_.configKey) || {};
     mp4RemoveContinuation_(config);
-    var secret = PropertiesService.getScriptProperties().getProperty('META_PLATFORMS_APP_SECRET');
+    var secret = mp4Credentials_().secret;
     var redirect = mp4Redirect_();
     mp4Values_([{range: "'Automation Settings'!AO13", values: [[redirect]]}]);
-    if (!secret) { mp4Status_('One-time app setup required: add META_PLATFORMS_APP_SECRET in Apps Script properties and register the callback URL shown above.'); console.log('Meta app setup is needed. Callback URL: ' + redirect); return; }
+    if (!secret) { mp4Status_('Complete the Meta App Connection section in Automation Settings!AR10:AR12 and register the callback URL shown above.'); console.log('Meta app setup is needed. Callback URL: ' + redirect); return; }
+    var reconnect = Sheets.Spreadsheets.Values.get(MP4_.spreadsheetId, "'Automation Settings'!AO14", {valueRenderOption: 'UNFORMATTED_VALUE'}).values || [];
+    if (reconnect[0] && reconnect[0][0] === true) {
+      props.deleteProperty(MP4_.tokenKey);
+      mp4Values_([{range: "'Automation Settings'!AO14", values: [[false]]}]);
+    }
     var auth = ga4ReadJson_(props, MP4_.tokenKey);
-    if (!auth || !auth.accessToken || (auth.expiresAt && auth.expiresAt <= Date.now() + 60000)) {
+    if (!auth || auth.appId !== mp4Credentials_().appId || !auth.accessToken || (auth.expiresAt && auth.expiresAt <= Date.now() + 60000)) {
       var login = mp4LoginUrl_(props);
       mp4Values_([{range: "'Automation Settings'!AO12", values: [[login]]}]);
-      mp4Status_('Open the Facebook login link in AO12. After login, choose an ad account in AO10 and run syncMetaPlatforms.');
+      mp4Status_('Open the Facebook login link in AO12. Use Log into another account there to change Facebook login. Then enter your ad account ID in AO10 and run syncMetaPlatforms.');
       console.log('Open Automation Settings!AO12 to log in to Facebook.'); return;
     }
-    var options = Sheets.Spreadsheets.Values.get(MP4_.spreadsheetId, "'Automation Settings'!AO10:AO24", {valueRenderOption: 'FORMATTED_VALUE'}).values || [];
+    var options = Sheets.Spreadsheets.Values.get(MP4_.spreadsheetId, "'Automation Settings'!AO10:AO25", {valueRenderOption: 'FORMATTED_VALUE'}).values || [];
     var value = function (i) { return String(options[i] && options[i][0] || ''); }, label = value(0);
     var hours = Number(value(12));
-    if ([1,2,4,6,8,12].indexOf(hours) < 0 || value(6) !== 'Raw Ga4 & Meta Ads Data' || value(7) !== 'AM:AS' || value(8) !== '2' || value(9) !== '3' || value(13) !== '1') throw Error('Restore Meta export coordinates and a valid refresh interval in Automation Settings!AN:AO.');
-    var id = (label.match(/\[(act_\d+)\]/) || [])[1];
-    if (!id) { mp4Accounts_(auth, props); mp4Status_('Choose your ad account in AO10, then run syncMetaPlatforms. No account is selected automatically.'); return; }
-    if (config.accountId && config.accountId !== id) throw Error('This export is already connected to another ad account. Restore its selection to avoid mixing accounts.');
+    if ([1,2,4,6,8,12].indexOf(hours) < 0 || value(6) !== 'Raw Ga4 & Meta Ads Data' || value(7) !== 'AM:AS' || value(8) !== '2' || value(9) !== '3' || value(13) !== '1' || value(15) !== '7-day click') throw Error('Restore Meta export coordinates, 7-day click attribution and a valid refresh interval in Automation Settings!AN:AO.');
+    var id = mp4AccountId_(label);
+    if (!id) { mp4Status_('Enter your ad account ID in AO10, then run syncMetaPlatforms. You can use digits or act_ followed by digits.'); return; }
     var account = mp4Graph_(id, {fields: 'id,name,currency,timezone_name'}, auth.accessToken);
     if (account.id !== id || !account.timezone_name || !account.currency) throw Error('The selected Meta ad account could not be validated.');
-    if (config.scheduleHours && config.scheduleHours !== hours) { mp4DeleteTrigger_(config.scheduleId); delete config.scheduleId; }
     var today = ga4Day_(new Date(), account.timezone_name);
+    mp4SwitchAccount_(config, id, today, props);
+    if (config.scheduleHours && config.scheduleHours !== hours) { mp4DeleteTrigger_(config.scheduleId); delete config.scheduleId; }
     config.accountId = id; config.timeZone = account.timezone_name; config.currency = account.currency; config.scheduleHours = hours; config.startDate = config.startDate || ga4ShiftDay_(today, -1);
     if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getUniqueId() === config.scheduleId; })) config.scheduleId = ScriptApp.newTrigger(MP4_.handler).timeBased().everyHours(hours).create().getUniqueId();
     props.setProperty(MP4_.configKey, JSON.stringify(config));
@@ -65,6 +73,31 @@ function syncMetaPlatforms(event) {
     throw error;
   } finally { lock.releaseLock(); }
 }
+
+var MP4_CREDENTIALS_;
+function mp4AccountId_(input) {
+  var text = String(input || '').trim();
+  if (!text) return '';
+  var match = text.match(/^(?:act_)?([0-9]+)$/) || text.match(/^.+ \[act_([0-9]+)\]$/);
+  if (!match) throw Error('Enter a valid Meta ad account ID in AO10: digits only, or act_ followed by digits.');
+  return 'act_' + match[1];
+}
+function mp4SwitchAccount_(config, id, today, props) {
+  if (!config.accountId || config.accountId === id) return;
+  if (mp4Read_().length) throw Error('To switch ad accounts, first clear only Raw Ga4 & Meta Ads Data!AM3:AS (keep row 2 and all other columns), then run syncMetaPlatforms. Existing account data has been retained.');
+  config.startDate = ga4ShiftDay_(today, -1);
+  props.deleteProperty(MP4_.jobKey);
+}
+function mp4Credentials_() {
+  if (MP4_CREDENTIALS_) return MP4_CREDENTIALS_;
+  var rows = Sheets.Spreadsheets.Values.get(MP4_.spreadsheetId, "'Automation Settings'!AR10:AR12", {valueRenderOption: 'UNFORMATTED_VALUE'}).values || [];
+  var at = function (i) { return String(rows[i] && rows[i][0] || '').trim(); };
+  var value = {appId: at(0), secret: at(1), configId: at(2)};
+  if (!/^\d+$/.test(value.appId) || (value.secret && !/^[a-fA-F0-9]{32}$/.test(value.secret)) || (value.configId && !/^\d+$/.test(value.configId))) throw Error('Check the App ID, App Secret and login configuration ID in Automation Settings!AR10:AR12.');
+  MP4_CREDENTIALS_ = value;
+  return value;
+}
+
 function mp4Redirect_() { return 'https://script.google.com/macros/d/' + ScriptApp.getScriptId() + '/usercallback'; }
 function mp4Values_(data) { Sheets.Spreadsheets.Values.batchUpdate({valueInputOption: 'RAW', data: data}, MP4_.spreadsheetId); }
 function mp4Status_(text) { mp4Values_([{range: "'Automation Settings'!AO31", values: [[text]]}]); }
@@ -75,8 +108,8 @@ function mp4Query_(params) { return Object.keys(params).map(function (k) { retur
 function mp4LoginUrl_(props) {
   var nonce = Utilities.getUuid(), state = ScriptApp.newStateToken().withMethod('metaPlatformsAuthCallback').withArgument('mp4nonce', nonce).withTimeout(3600).createToken();
   props.setProperty(MP4_.stateKey, JSON.stringify({nonce: nonce, expiresAt: Date.now() + 3600000}));
-  var parameters = {client_id: MP4_.appId, redirect_uri: mp4Redirect_(), response_type: 'code', state: state, scope: 'ads_read'};
-  var loginConfig = PropertiesService.getScriptProperties().getProperty('META_PLATFORMS_LOGIN_CONFIG_ID');
+  var parameters = {client_id: mp4Credentials_().appId, redirect_uri: mp4Redirect_(), response_type: 'code', state: state, scope: 'ads_read'};
+  var loginConfig = mp4Credentials_().configId;
   if (loginConfig) { parameters.config_id = loginConfig; delete parameters.scope; }
   return 'https://www.facebook.com/' + MP4_.apiVersion + '/dialog/oauth?' + mp4Query_(parameters);
 }
@@ -89,17 +122,16 @@ function metaPlatformsAuthCallback(event) {
     if (!state || state.expiresAt < Date.now() || !p.mp4nonce || p.mp4nonce !== state.nonce) throw Error('Login expired or invalid. Run syncMetaPlatforms to start again.');
     props.deleteProperty(MP4_.stateKey);
     if (p.error || !p.code) throw Error('Facebook login was not completed. Run syncMetaPlatforms to try again.');
-    var secret = PropertiesService.getScriptProperties().getProperty('META_PLATFORMS_APP_SECRET');
-    if (!secret) throw Error('The Meta app secret is missing from Script Properties.');
-    var short = mp4TokenRequest_({client_id: MP4_.appId, client_secret: secret, redirect_uri: mp4Redirect_(), code: p.code});
-    var token = mp4TokenRequest_({grant_type: 'fb_exchange_token', client_id: MP4_.appId, client_secret: secret, fb_exchange_token: short.access_token});
+    var secret = mp4Credentials_().secret;
+    if (!secret) throw Error('The Meta app secret is missing from Automation Settings!AR11.');
+    var short = mp4TokenRequest_({client_id: mp4Credentials_().appId, client_secret: secret, redirect_uri: mp4Redirect_(), code: p.code});
+    var token = mp4TokenRequest_({grant_type: 'fb_exchange_token', client_id: mp4Credentials_().appId, client_secret: secret, fb_exchange_token: short.access_token});
     if (!token.access_token || !Number.isFinite(Number(token.expires_in)) || Number(token.expires_in) <= 0) throw Error('Meta did not return a usable expiring login.');
-    var auth = {accessToken: token.access_token, expiresAt: Date.now() + Number(token.expires_in) * 1000};
+    var auth = {appId: mp4Credentials_().appId, accessToken: token.access_token, expiresAt: Date.now() + Number(token.expires_in) * 1000};
     props.setProperty(MP4_.tokenKey, JSON.stringify(auth));
-    mp4Accounts_(auth, props);
     mp4Values_([{range: "'Automation Settings'!AO12", values: [['Connected — run syncMetaPlatforms to reconnect when needed.']]}]);
-    mp4Status_('Facebook connected. Choose your ad account in AO10, then run syncMetaPlatforms.');
-    return HtmlService.createHtmlOutput('<h2>Facebook connected</h2><p>Return to Automation Settings, choose your ad account in AO10, then run <b>syncMetaPlatforms</b>.</p>');
+    mp4Status_('Facebook connected. Enter your ad account ID in AO10, then run syncMetaPlatforms.');
+    return HtmlService.createHtmlOutput('<h2>Facebook connected</h2><p>Return to Automation Settings, enter your ad account ID in AO10, then run <b>syncMetaPlatforms</b>.</p>');
   } catch (error) { mp4Status_(String(error.message || error)); return HtmlService.createHtmlOutput('<p>Connection could not finish. See Automation Settings!AO31 for the next step.</p>'); }
   finally { lock.releaseLock(); }
 }
@@ -112,7 +144,7 @@ function mp4TokenRequest_(params) {
 }
 function mp4Graph_(path, params, token) {
   if (!/^(me\/adaccounts|act_\d+(\/insights)?)$/.test(path)) throw Error('Unexpected Meta API endpoint.');
-  var secret = PropertiesService.getScriptProperties().getProperty('META_PLATFORMS_APP_SECRET');
+  var secret = mp4Credentials_().secret;
   if (!secret) throw Error('Meta app setup is missing.');
   var signature = Utilities.computeHmacSha256Signature(token, secret).map(function (n) { return ('0' + ((n + 256) % 256).toString(16)).slice(-2); }).join('');
   var query = Object.assign({}, params, {appsecret_proof: signature}), response;
@@ -144,12 +176,12 @@ function mp4Accounts_(auth, props) {
   // Leave the selection blank: only the user chooses the destination account.
 }
 function mp4Request_(day, after) {
-  var p = {fields: 'date_start,date_stop,spend,inline_link_click_ctr,actions', level: 'account', breakdowns: 'publisher_platform,platform_position', time_range: JSON.stringify({since: day, until: day}), time_increment: '1', use_unified_attribution_setting: 'true', limit: '500'};
+  var p = {fields: 'date_start,date_stop,spend,inline_link_click_ctr,actions', level: 'account', breakdowns: 'publisher_platform,platform_position', time_range: JSON.stringify({since: day, until: day}), time_increment: '1', action_attribution_windows: JSON.stringify(['7d_click']), action_report_time: 'impression', limit: '500'};
   if (after) p.after = after; return p;
 }
 function mp4Action_(actions, types) {
   if (actions !== undefined && !Array.isArray(actions)) throw Error('Invalid Meta action metrics.');
-  for (var i = 0; i < types.length; i++) { var match = (actions || []).filter(function (a) { return a.action_type === types[i]; }); if (match.length > 1) throw Error('Duplicate Meta action type.'); if (match.length) return mp4Number_(match[0].value, false); }
+  for (var i = 0; i < types.length; i++) { var match = (actions || []).filter(function (a) { return a.action_type === types[i]; }); if (match.length > 1) throw Error('Duplicate Meta action type.'); if (match.length) return mp4Number_(match[0]['7d_click'] !== undefined ? match[0]['7d_click'] : match[0].value, false); }
   return '';
 }
 function mp4Number_(value, optional) { if (value === '' || value === null || value === undefined) { if (optional) return ''; throw Error('Missing Meta metric.'); } var n = Number(value); if (!Number.isFinite(n) || n < 0) throw Error('Invalid Meta metric.'); return n; }

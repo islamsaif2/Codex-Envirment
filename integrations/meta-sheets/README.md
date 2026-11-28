@@ -1,6 +1,6 @@
 # Meta platforms to Google Sheets
 
-Run **syncMetaPlatforms** for setup, manual refresh and continuation. This importer uses Facebook Login and an explicit ad-account picker. It never chooses the first account automatically. No access token is pasted by the user; Meta issues it during login and the script stores it in the installing user's Apps Script User Properties.
+Run **syncMetaPlatforms** for setup, manual refresh and continuation. This importer uses Facebook Login and an explicit **ad account ID** in Automation Settings!AO10. It accepts digits or the `act_` prefix, validates the account through Meta and never chooses an account automatically. Newly accessible ad accounts do not need a dropdown refresh. No access token is pasted by the user; Meta issues it during login and the script stores it in the installing user's Apps Script User Properties.
 
 ## Current installation
 
@@ -20,13 +20,13 @@ Output is **Raw Ga4 & Meta Ads Data!AM:AS**, with headers in row 2 and newest ro
 | AR | Platform | publisher_platform |
 | AS | Placement | platform_position |
 
-Purchase aliases are alternatives, not summed, to avoid counting the same purchase twice. Missing optional actions remain blank; reported zero values remain zero. Raw platform/placement identifiers use readable names where known; new identifiers are preserved as text. Currency comes from the selected account; EGP is displayed with E£. Queries are at account level with publisher_platform/platform_position breakdowns and ad-set unified attribution settings. No country filter is added. Attribution settings and Meta API restrictions can affect comparison with another connector's results.
+Purchase aliases are alternatives, not summed, to avoid counting the same purchase twice. Missing optional actions remain blank; reported zero values remain zero. Raw platform/placement identifiers use readable names where known; new identifiers are preserved as text. Currency comes from the selected account; EGP is displayed with E£. Queries are at account level with publisher_platform/platform_position breakdowns and explicit **7-day click attribution only**, excluding view-through. Account/ad-set unified attribution does not override this window. No country filter is added. Meta API restrictions can affect comparison with another connector's results.
 
 ## One-time Meta app connection
 
 Unlike Google's built-in Analytics services, Facebook Login requires an application registered with Meta. A connector such as SyncWith supplies its own registered app. An independent importer needs an app controlled by its owner.
 
-An existing app named **New Dashboard**, ID **1692565939119813**, was verified in the user's Meta account with Marketing API and Facebook Login for Business already added. Its configuration page had no login configurations when inspected. The source uses that app ID; changing it is an explicit installer operation.
+The current installation uses the user's app **New Dashboard**, ID **1692565939119813**, with Marketing API and Facebook Login for Business. Login configuration **1177708964761954** uses a user access token with **ads_read**. The importer reads the App ID, App Secret and configuration ID from **Automation Settings!AR10:AR12**, in the styled **Meta App Connection** section. Credentials are not embedded in source or committed to the repository.
 
 The installed Google preflight completed successfully and generated this callback URL:
 
@@ -34,22 +34,28 @@ The installed Google preflight completed successfully and generated this callbac
 
 To finish connecting:
 
-1. Register that exact URL in the existing Meta app's allowed OAuth redirect URIs, preserving other entries.
-2. Add the app secret to **Apps Script > Project Settings > Script Properties**, under **META_PLATFORMS_APP_SECRET**. Keep it out of the spreadsheet, repository and chat.
-3. For Facebook Login for Business, create a login configuration requesting **ads_read** with a **user access token**, and put its configuration ID in Script Properties as **META_PLATFORMS_LOGIN_CONFIG_ID**. This app's login configuration is not yet created. App roles, account access, reviews and access tiers remain subject to Meta's requirements.
+1. Register that exact URL in the Meta app's allowed OAuth redirect URIs, preserving other entries. This is done for the current app.
+2. Complete **AR10** (App ID), **AR11** (App Secret) and **AR12** (login configuration ID). These are populated for the current app; access tokens are never pasted into the sheet.
+3. The Facebook Login for Business configuration must request **ads_read** with a **user access token**. App roles, account access, reviews and access tiers remain subject to Meta's requirements.
 4. Run syncMetaPlatforms. Open the generated Facebook login URL in **AO12** and complete Facebook authorization personally.
-5. Select the intended ad account from **AO10**, then run syncMetaPlatforms again. The script validates its account ID, timezone and currency, starts the four-hour trigger and imports the two dates.
+5. Enter the intended ad account ID in **AO10**, then run syncMetaPlatforms again. The Facebook login must have reporting access to that account. The script validates its account ID, timezone and currency, starts the four-hour trigger and imports the two dates.
 
-Until those steps succeed, **no Meta import schedule is active and no existing AM:AS data is replaced**. The installed status accurately says setup is pending. An existing connector may still refresh this export; disable only its corresponding platform report after the replacement is connected and validated, to avoid two writers.
+Facebook authorization and account listing have succeeded. The user selected **Ultra Medix [act_677835955347613]**. The first live cycle completed on **2026-11-28 at 20:04 Africa/Cairo**, publishing 17 placements for today and 18 for yesterday from row 3, with older history still present. One recurring trigger was verified at **every 4 hours**. The old SyncWith platform report remains scheduled hourly. The user chose to disable it personally later; until then it can overwrite this export.
+
+The entry point checks that all existing Google project permissions have been granted before opening Facebook login. If Google requests missing permissions, complete its review in the editor; a callback cannot display that consent screen itself.
 
 ## Settings and recovery
 
-- AO10: selected account; AO11: validated currency; AO12: Facebook login link/status; AO13: callback URL.
+- AO10: ad account ID, stored as text; AO11: validated currency; AO12: Facebook login link/status; AO13: callback URL; AO14: **Reconnect Facebook** checkbox.
 - AO16: export tab; AO17: AM:AS; AO18: header 2; AO19: first data 3.
-- AO22: refresh interval (1, 2, 4, 6, 8 or 12 hours); AO23: one previous day; AO24: account timezone.
+- AO22: refresh interval (1, 2, 4, 6, 8 or 12 hours); AO23: one previous day; AO24: account timezone; AO25: **7-day click**.
 - AO27: run function; AO30: last complete cycle; AO31: progress/error; AO32: provisional-data reminder.
 
-After changing the interval, run syncMetaPlatforms to apply it immediately; otherwise the next old scheduled run applies it. An already connected export refuses another account selection, preventing mixed history.
+After changing the interval, run syncMetaPlatforms to apply it immediately; otherwise the next old scheduled run applies it.
+
+To use another ad account later, **manually clear only Raw Ga4 & Meta Ads Data!AM3:AS**, keeping row 2 and every other column, enter the new account ID in AO10 and run syncMetaPlatforms. The script never clears the old account's history to perform a switch. It refuses to switch if existing export rows remain. After Meta validates access and confirms that the export is empty, the new account starts with today and yesterday; its continuation state and initial date are reset, while the recurring trigger is reused. No second account is connected during installation/testing.
+
+To change Facebook login, check **AO14**, run syncMetaPlatforms and open the new AO12 login link. On Facebook, use **Log into another account** to select the intended login, authorize, then run syncMetaPlatforms again. The checkbox resets after the reconnect request is processed. This replaces the saved Meta login without clearing export data. A new ad account still requires access under the authorized Facebook login and the app's permissions.
 
 The script validates every API page before publication. A complete day replaces its previous full platform/placement set; data and the day's completion metadata commit atomically. New values push older values down by rewriting only AM:AS, without inserting entire spreadsheet rows or touching adjacent exports. Partial reports never clear the previous day.
 
@@ -57,6 +63,6 @@ A shared script lock avoids overlapping automations. A saved cycle and a per-day
 
 ## Validation
 
-Run **node --test integrations/meta-sheets/test/importer.test.mjs** from the dashboard repository. Twelve local tests cover numeric conversion, missing/zero actions, purchase alias deduplication, exact-day requests, pagination, interrupted downloads, AM:AS-only atomic publication, history preservation, account selection, OAuth state and credential-safe errors. Google-side installation and setup preflight passed. Live Meta OAuth, account listing and data reconciliation remain pending user connection.
+Run **node --test integrations/meta-sheets/test/importer.test.mjs** from the dashboard repository. Sixteen local tests cover numeric conversion, missing/zero actions, purchase alias deduplication, exact-day requests, pagination, interrupted downloads, AM:AS-only atomic publication, history preservation, account selection, OAuth state, sheet credential configuration, explicit 7-day click values, ID parsing, guarded account switching and credential-safe errors. Google-side installation, Meta OAuth, selected-account validation, today's/yesterday's export and the four-hour trigger passed. An independent Ads Manager reconciliation has not been performed. Switching to another live account is tested with mocks, preserving the current Ultramedix connection.
 
 References: [Meta authorization](https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization), [login flow](https://developers.facebook.com/documentation/facebook-login/guides/advanced/manual-flow), [Insights API](https://developers.facebook.com/docs/graph-api/reference/adaccount/insights), [Google OAuth callback pattern](https://github.com/googleworkspace/apps-script-oauth2).
