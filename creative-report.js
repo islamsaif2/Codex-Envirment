@@ -35,16 +35,6 @@ async function readCreativeSnapshot(business) {
         const optional=v=>{if(v==null||String(v).trim()==='')return null;const n=Number(String(v).replace(/,/g,''));return Number.isFinite(n)?n:null;};
         const records=raw.slice(dataStart).map(r=>({date:dateCandidates(r[0])[0],name:String(r[1]||''),id:String(r[2]||''),spend:optional(r[3]),cpm:optional(r[4]),ctr:optional(r[5]),purchases:optional(r[6]),thumbnail:String(r[7]||''),messages:optional(r[9]),plays3:optional(r[10]),video25:optional(r[11]),video50:optional(r[12]),video75:optional(r[13]),video100:optional(r[14]),avgTime:optional(r[15]),videoPlays:optional(r[16]),creativeUrl:String(r[19]||''),engagements:optional(r[18]),campaign:String(r[20]||''),adset:String(r[21]||''),clicks:optional(r[22]),impressions:optional(r[23]),linkClicks:optional(r[24]),timeWeight:optional(r[26]),ctrWeight:optional(r[27]),objective:String(r[29]||'').trim(),status:creativeDeliveryStatus(r[30])})).filter(r=>r.date&&r.id);
       
-      // Read actual duration from the existing raw Meta export; no new sheet columns.
-      try {
-        const durationRows=await readPublicSheet(business.spreadsheetId,'Raw Ga4 & Meta Ads Data','A2:AF');
-        const lengths=new Map();
-        for(const row of durationRows){
-          const id=String(row[6]??'').trim(), date=dateCandidates(row[0])[0], length=optional(row[31]);
-          if(id&&date&&length>0) lengths.set(date+'|'+id,length);
-        }
-        for(const record of records) record.videoLength=lengths.get(record.date+'|'+record.id)??null;
-      } catch(error){console.warn('[creative-cache] Video duration unavailable',error?.message||String(error));}
       const availableFrom=records.reduce((a,r)=>!a||r.date<a?r.date:a,'');
       const availableThrough=records.reduce((a,r)=>r.date>a?r.date:a,'');
       const latest=new Map(),latestLinks=new Map();
