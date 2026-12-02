@@ -33,7 +33,6 @@
 .ca-table-number{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ca-table-value{position:relative;display:flex;justify-content:flex-end;align-items:center;min-height:23px;border-radius:3px;overflow:hidden;margin-bottom:2px}
 .ca-table-value strong{position:relative;z-index:1;font-size:12px;font-weight:600;padding:2px 3px}
-.ca-table-bar{position:absolute;left:0;top:0;bottom:0;background:#7667e414;border-radius:3px}
 .ca-table .ca-change{display:inline-block;padding:1px 4px;font-size:9px}
 .ca-table-pagination{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:9px;font-size:11px;color:#637084;flex-wrap:wrap}
 .ca-table-pagination label{margin-right:auto;display:flex;align-items:center;gap:6px}.ca-table-pagination select{border:1px solid #dce2eb;border-radius:5px;padding:5px;background:#fff;color:inherit;font:inherit}

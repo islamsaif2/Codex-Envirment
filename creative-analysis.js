@@ -161,16 +161,15 @@ function bindCreativeCalendar(control){
 }
 function tableMarkup(all){
  const labels={purchaseShare:'Purchases share',cpa:'Cost / purchase',ctr:'Link CTR (est.)',messages:'Conversations'};
- const peaks=CA.metrics.map(k=>Math.max(0,...all.map(g=>g.current[k]??0)));
  const headers=CA.metrics.map(k=>'<th scope="col" aria-sort="'+(CA.sort===k?(CA.direction==='desc'?'descending':'ascending'):'none')+'"><button data-ca-sort="'+k+'" title="Sort by '+escCA(defs[k][0])+'">'+escCA(labels[k]||defs[k][0])+(CA.sort===k?(CA.direction==='desc'?' ↓':' ↑'):' ↕')+'</button></th>').join('');
  const rows=all.map((g,index)=>{
   const i=index,ads=[...g.ads.values()],ad=ads.find(a=>thumbnailSource(a.thumbnail)),statuses=[...new Set(ads.map(a=>a.status||'unknown'))],status=statuses.length===1?statuses[0]:'mixed',campaigns=[...new Set(ads.map(a=>a.campaign).filter(Boolean))],campaign=campaigns.length===1?campaigns[0]:campaigns.length+' campaigns';
   return '<tr><td><button class="ca-table-preview" data-ca-card="'+i+'" aria-label="Open '+escCA(g.name)+'">'+(ad?'<img loading="lazy" referrerpolicy="no-referrer" src="'+escCA(thumbnailSource(ad.thumbnail))+'" alt="'+escCA(g.name)+'">':'<span>No image</span>')+'</button></td><th scope="row"><button class="ca-table-name" data-ca-card="'+i+'" title="'+escCA(g.name)+'">'+escCA(g.name)+'</button><div class="ca-table-meta"><span class="ca-status ca-status-'+status+'">'+escCA(status[0].toUpperCase()+status.slice(1))+'</span><span>'+ads.length+' '+(ads.length===1?'ad':'ads')+'</span></div><small title="'+escCA(campaigns.join(', '))+'">'+escCA(campaign)+'</small></th>'+CA.metrics.map((k,j)=>{
-   const value=g.current[k],bar=Number.isFinite(value)&&peaks[j]>0?Math.max(0,Math.min(100,value/peaks[j]*100)):0;
-   return '<td class="ca-table-number"><div class="ca-table-value"><span class="ca-table-bar" style="width:'+bar.toFixed(1)+'%"></span><strong>'+display(k,value)+'</strong></div>'+comparisonBadge(g,k)+'</td>';
+   const value=g.current[k];
+   return '<td class="ca-table-number"><div class="ca-table-value"><strong>'+display(k,value)+'</strong></div>'+comparisonBadge(g,k)+'</td>';
   }).join('')+'</tr>';
  }).join('');
- return '<div class="ca-table-wrap"><table class="ca-table"><caption>Creative performance · bars compare values within each column; '+(CA.compare==='creatives'?'badges show metric rank and % versus other creatives’ median.':'changes compare the previous equal-length period.')+'</caption><colgroup><col style="width:72px"><col style="width:23%">'+CA.metrics.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">Image</th><th scope="col">Creative / campaign</th>'+headers+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+ return '<div class="ca-table-wrap"><table class="ca-table"><caption>Creative performance · '+(CA.compare==='creatives'?'badges show metric rank and % versus other creatives’ median.':'changes compare the previous equal-length period.')+'</caption><colgroup><col style="width:72px"><col style="width:23%">'+CA.metrics.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">Image</th><th scope="col">Creative / campaign</th>'+headers+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function draw(){if(page!=='Creative Analysis')return;
  const all=groups(),isTable=CA.view==='table';CA.peerComparisons=buildPeerComparisons(all);
