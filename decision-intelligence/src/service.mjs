@@ -12,8 +12,38 @@ export async function loadState(businessId='ultramedix'){
  for(const path of Object.values(paths))if(typeof path!=='string'||path.includes('..')||path.startsWith('/')||path.includes(':'))throw Error('Invalid business registry path');
  return {config:await read(paths.config,{}),audit:await read(paths.audit,{status:'not_collected'}),catalog:await read(paths.catalog,{}),observations:await read(paths.observations,{daily:{}}),verifiedSeries:await read(paths.verifiedSeries,null),approvedScenario:await read(paths.approvedScenario,null),snapshot:await read(paths.snapshot,{sources:{}})};
 }
-export async function businessCenter(businessId){const s=await loadState(businessId);return buildBusinessCenter(s.snapshot,await answerRegistry());}
-export async function status(businessId){const s=await loadState(businessId);return {businessId:s.config.businessId,mode:'advisory_only',execution:'disabled',version:VERSION,capabilities:capabilities(s.config),blockers:readiness(s.config),dataAsOf:s.audit.asOf??null,chatgptConnection:'local_adapter_see_integration_status',onboardingUrl:s.config.onboardingUrl??null};}
+const centerCache=new Map();
+async function businessPaths(businessId='ultramedix'){
+ const registry=JSON.parse(await fs.readFile(new URL('../config/businesses.json',import.meta.url),'utf8'));
+ if(!Object.hasOwn(registry,businessId))throw Error('Unknown business');
+ const paths=registry[businessId];
+ for(const path of Object.values(paths))if(typeof path!=='string'||path.includes('..')||path.startsWith('/')||path.includes(':'))throw Error('Invalid business registry path');
+ return paths;
+}
+async function readBusinessFile(path,fallback){
+ try{return JSON.parse(await fs.readFile(new URL('../'+path,import.meta.url),'utf8'));}
+ catch(error){if(error.code==='ENOENT')return fallback;throw error;}
+}
+export async function businessCenter(businessId='ultramedix'){
+ const paths=await businessPaths(businessId);
+ const signature=JSON.stringify([localToday(),...await Promise.all([paths.snapshot,'config/demo-onboarding.json'].map(async path=>{
+  try{const stat=await fs.stat(new URL('../'+path,import.meta.url));return [path,stat.mtimeMs,stat.size];}
+  catch(error){if(error.code==='ENOENT')return [path,null];throw error;}
+ }))]);
+ const cached=centerCache.get(businessId);
+ if(cached?.signature===signature)return cached.pending;
+ const entry={signature,pending:null};
+ // Share the same read and calculation across the page, chat and report APIs.
+ entry.pending=(async()=>{
+  const snapshot=await readBusinessFile(paths.snapshot,{sources:{}});
+  return buildBusinessCenter(snapshot,await answerRegistry());
+ })();
+ centerCache.set(businessId,entry);
+ while(centerCache.size>2)centerCache.delete(centerCache.keys().next().value);
+ entry.pending.catch(()=>{if(centerCache.get(businessId)===entry)centerCache.delete(businessId);});
+ return entry.pending;
+}
+export async function status(businessId){const paths=await businessPaths(businessId);const [config,audit]=await Promise.all([readBusinessFile(paths.config,{}),readBusinessFile(paths.audit,{status:'not_collected'})]);const s={config,audit};return {businessId:s.config.businessId,mode:'advisory_only',execution:'disabled',version:VERSION,capabilities:capabilities(s.config),blockers:readiness(s.config),dataAsOf:s.audit.asOf??null,chatgptConnection:'local_adapter_see_integration_status',onboardingUrl:s.config.onboardingUrl??null};}
 export async function liveForecast(businessId){const s=await loadState(businessId),blockers=readiness(s.config);if(!s.verifiedSeries&&s.snapshot?.sources?.orders?.data)return (await businessCenter(businessId)).forecast;if(!blockers.length&&s.verifiedSeries?.reviewedBy&&s.verifiedSeries?.sourceEvidenceHash){
  const f=forecast(s.verifiedSeries.series,{today:localToday(s.config.timezone),horizon:s.verifiedSeries.horizon,kind:s.verifiedSeries.kind});
  if(f.status==='forecast'&&Number.isFinite(s.config.maxValidationMAE)&&f.scores[f.model].mae<=s.config.maxValidationMAE)return {...f,businessId:s.config.businessId,reviewedBy:s.verifiedSeries.reviewedBy};

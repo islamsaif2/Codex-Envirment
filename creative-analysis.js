@@ -29,20 +29,38 @@ function delta(key,now,prev){if(now==null||prev==null||prev===0){
  const reason=now==null?'Current value unavailable':prev==null?'Previous value unavailable or undefined':'Previous value was zero';
  return '<span class="ca-change neutral" title="'+reason+'">'+label+'</span>';
  }const d=(now-prev)/Math.abs(prev)*100;const neutral=key==='spend'||key==='share';return '<span class="ca-change '+(neutral?'neutral':((d>=0)===defs[key][2]?'good':'bad'))+'" title="Compared with the previous equal-length period">'+(d>0?'+':'')+d.toFixed(0)+'%</span>';}
+
+function thumbnailSource(value){
+ const original=safe(value);
+ if(!original)return '';
+ try{
+  const u=new URL(original);
+  if(u.hostname!=='drive.google.com')return original;
+  const match=u.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)(?:\/|$)/);
+  const id=match?.[1]||u.searchParams.get('id');
+  if(!id||!/^[A-Za-z0-9_-]+$/.test(id))return original;
+  const target=new URL('https://drive.google.com/thumbnail');
+  target.searchParams.set('id',id);target.searchParams.set('sz','w800');
+  const resourceKey=u.searchParams.get('resourcekey');
+  if(resourceKey)target.searchParams.set('resourcekey',resourceKey);
+  return '/api/creative-thumbnail?url='+encodeURIComponent(target.href);
+ }catch{return original;}
+}
+
 function media(g){
  // Use only genuine URLs from the sheet. Empty/expired thumbnails should not
  // be confused with missing Facebook creative post links.
  const list=[...g.ads.values()];
- const ads=list.filter(r=>safe(r.thumbnail)).slice(0,4);
+ const ads=list.filter(r=>thumbnailSource(r.thumbnail)).slice(0,4);
  const fb=list.some(r=>safe(r.creativeUrl));
  const empty=fb?"Preview unavailable · Open card for Facebook link":"No thumbnail stored for these ads";
  return '<div class="ca-media '+(ads.length>1?'collage':'')+'">'+
-   (ads.length?ads.map(r=>'<img loading="lazy" referrerpolicy="no-referrer" src="'+escCA(safe(r.thumbnail))+'" alt="'+escCA(r.name)+'">').join(''):
+   (ads.length?ads.map(r=>'<img loading="lazy" referrerpolicy="no-referrer" src="'+escCA(thumbnailSource(r.thumbnail))+'" alt="'+escCA(r.name)+'">').join(''):
     '<span class="ca-no-image">'+escCA(empty)+'</span>')+
    '<span class="ca-count">'+g.ads.size+' '+(g.ads.size===1?'ad':'ads')+'</span></div>';
 }
 function openDetails(g){
- const d=document.createElement('dialog');d.className='ca-dialog';d.innerHTML='<header><div><h2>'+escCA(g.name)+'</h2><small>'+escCA(CA.data.start)+' – '+escCA(CA.data.end)+'</small></div><button class="btn" aria-label="Close creative details">✕</button></header><div class="ca-detail-grid">'+Object.keys(defs).map(k=>'<div><span>'+escCA(defs[k][0])+'</span><strong>'+display(k,g.current[k])+'</strong>'+delta(k,g.current[k],g.previous[k])+'</div>').join('')+'</div><h3>Ads in this card</h3>'+[...g.ads.values()].map(r=>'<div class="ca-ad-detail">'+(safe(r.thumbnail)?'<img src="'+escCA(safe(r.thumbnail))+'" alt="Creative thumbnail">':'')+'<div><b>'+escCA(r.name)+'</b><small>Ad ID: '+escCA(r.id)+'</small>'+(safe(r.creativeUrl)?'<a target="_blank" rel="noopener noreferrer" href="'+escCA(safe(r.creativeUrl))+'">View original on Facebook ↗</a>':/^\\d{8,}$/.test(String(r.id))?'<a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/ads/library/?id='+encodeURIComponent(r.id)+'">Find ad in Meta Ad Library ↗</a>':'')+'</div></div>').join('')+'<p class="ca-note">CPM and link CTR use impressions estimated from source spend / CPM. Video play time is weighted by plays. — means no reported value. Comparisons use '+escCA(CA.data.prevStart)+' to '+escCA(CA.data.prevEnd)+'.</p>';
+ const d=document.createElement('dialog');d.className='ca-dialog';d.innerHTML='<header><div><h2>'+escCA(g.name)+'</h2><small>'+escCA(CA.data.start)+' – '+escCA(CA.data.end)+'</small></div><button class="btn" aria-label="Close creative details">✕</button></header><div class="ca-detail-grid">'+Object.keys(defs).map(k=>'<div><span>'+escCA(defs[k][0])+'</span><strong>'+display(k,g.current[k])+'</strong>'+delta(k,g.current[k],g.previous[k])+'</div>').join('')+'</div><h3>Ads in this card</h3>'+[...g.ads.values()].map(r=>'<div class="ca-ad-detail">'+(thumbnailSource(r.thumbnail)?'<img src="'+escCA(thumbnailSource(r.thumbnail))+'" alt="Creative thumbnail">':'')+'<div><b>'+escCA(r.name)+'</b><small>Ad ID: '+escCA(r.id)+'</small>'+(safe(r.creativeUrl)?'<a target="_blank" rel="noopener noreferrer" href="'+escCA(safe(r.creativeUrl))+'">View original on Facebook ↗</a>':/^\\d{8,}$/.test(String(r.id))?'<a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/ads/library/?id='+encodeURIComponent(r.id)+'">Find ad in Meta Ad Library ↗</a>':'')+'</div></div>').join('')+'<p class="ca-note">CPM and link CTR use impressions estimated from source spend / CPM. Video play time is weighted by plays. — means no reported value. Comparisons use '+escCA(CA.data.prevStart)+' to '+escCA(CA.data.prevEnd)+'.</p>';
  document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal();handleImages(d);
 }
 function handleImages(root){
@@ -65,7 +83,7 @@ function handleImages(root){
      if(parent&&!parent.querySelector('.ca-image-error')){
        const msg=document.createElement('span');
        msg.className='ca-image-error';
-       msg.textContent='Preview unavailable · Open card for the original Facebook link';
+       msg.textContent='Preview unavailable · Check image or Drive file access';
        parent.append(msg);
      }
    };

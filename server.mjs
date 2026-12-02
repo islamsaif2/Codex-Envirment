@@ -283,15 +283,30 @@ async function creativeThumbnailResponse(source){
   try{
     target=new URL(source);
     const host=target.hostname.toLowerCase();
-    if(target.protocol!=="https:"||
-       !(host==="fbcdn.net"||host.endsWith(".fbcdn.net")||
-         host==="cdninstagram.com"||host.endsWith(".cdninstagram.com"))||
+    const meta=host==="fbcdn.net"||host.endsWith(".fbcdn.net")||host==="cdninstagram.com"||host.endsWith(".cdninstagram.com");
+    const drive=host==="drive.google.com"&&target.pathname==="/thumbnail"&&/^[A-Za-z0-9_-]+$/.test(target.searchParams.get("id")||"");
+    if(target.protocol!=="https:"||!(meta||drive)||
        target.href.length>4096||target.username||target.password)return Response.json({error:"Unsupported thumbnail host"},{status:400});
   }catch{return Response.json({error:"Invalid thumbnail URL"},{status:400});}
   const key=target.href,existing=creativeImageCache.get(key);
   if(existing&&existing.expires>Date.now())
     return new Response(existing.body,{status:200,headers:{"Content-Type":existing.type,"Cache-Control":"public,max-age=3600","X-Ultramedix-Image-Cache":"HIT"}});
-  const upstream=await fetch(target.href,{redirect:"error",signal:AbortSignal.timeout(12_000),headers:{"Accept":"image/avif,image/webp,image/jpeg,image/png,image/*;q=0.8","User-Agent":"Mozilla/5.0 (compatible; UltramedixAnalytics/1.0)"}});
+  const isDrive=target.hostname==="drive.google.com";
+  const signal=AbortSignal.timeout(12_000);
+  let upstream,fetchURL=target;
+  for(let hop=0;hop<4;hop++){
+    upstream=await fetch(fetchURL.href,{redirect:isDrive?"manual":"error",signal,headers:{"Accept":"image/avif,image/webp,image/jpeg,image/png,image/*;q=0.8","User-Agent":"Mozilla/5.0 (compatible; UltramedixAnalytics/1.0)"}});
+    if(!isDrive||![301,302,303,307,308].includes(upstream.status))break;
+    const location=upstream.headers.get("location");
+    await upstream.body?.cancel().catch(()=>{});
+    if(!location)return Response.json({error:"Drive thumbnail redirect missing"},{status:502});
+    const next=new URL(location,fetchURL);
+    const host=next.hostname.toLowerCase();
+    if(next.protocol!=="https:"||next.username||next.password||
+       !(host==="googleusercontent.com"||host.endsWith(".googleusercontent.com")))
+      return Response.json({error:"Drive thumbnail is unavailable or requires sign-in"},{status:403});
+    fetchURL=next;
+  }
   if(!upstream.ok)return Response.json({error:"Thumbnail expired or blocked at source",status:upstream.status},{status:upstream.status===404?404:502});
   const type=(upstream.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
   if(!/^image\/(jpeg|png|webp|avif|gif)$/.test(type))return Response.json({error:"CDN response was not an image"},{status:415});
