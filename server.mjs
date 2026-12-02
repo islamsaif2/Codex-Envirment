@@ -74,7 +74,7 @@ globalThis.caches = {
 const dashboardInFlight = new Map();
 const dashboardFailures = new Map();
 const dashboardResults = new Map();
-let dashboardQueue = Promise.resolve();
+const reportQueues = new Map();
 let dashboardResultBytes = 0;
 const MAX_DASHBOARD_RESULTS = 24 * 1024 * 1024;  // compressed
 const MAX_DASHBOARD_ITEM = 10 * 1024 * 1024;
@@ -130,7 +130,8 @@ function refreshDashboard(request, ctx) {
   };
   // Protect the free Render instance from simultaneous 100k-row calculations.
   // Repeated requests for the exact same report share a single promise.
-  const pending=dashboardQueue.then(run,run);
+  const lane=new URL(key).pathname;
+  const pending=(reportQueues.get(lane)||Promise.resolve()).then(run,run);
   const tracked=pending.catch(error=>{
     console.error("[report-worker]",new URL(key).pathname,error?.message||String(error));
     dashboardFailures.set(key,{
@@ -139,7 +140,7 @@ function refreshDashboard(request, ctx) {
     });
     throw error;
   });
-  dashboardQueue=tracked.then(()=>{},()=>{});
+  reportQueues.set(lane,tracked.then(()=>{},()=>{}));
   dashboardInFlight.set(key,tracked);
   tracked.finally(()=>{if(dashboardInFlight.get(key)===tracked)dashboardInFlight.delete(key);}).catch(()=>{});
   return tracked;

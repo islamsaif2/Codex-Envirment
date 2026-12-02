@@ -9,7 +9,9 @@ const CACHE_MAX_STALE_MS = 12 * 60 * 60_000; // Last known good for outages
 const CACHE_MAX_BYTES = 32 * 1024 * 1024;   // Compressed RAM budget
 const ITEM_MAX_BYTES = 12 * 1024 * 1024;
 const RAW_MAX_BYTES = 64 * 1024 * 1024;
-const UPSTREAM_TIMEOUT_MS = 60_000;
+// Large formula-backed reports can take longer than one minute on a cold read.
+// HTTP callers receive 202 while this runs, so no browser connection waits open.
+const UPSTREAM_TIMEOUT_MS = 180_000;
 const MAX_ACTIVE_SHEET_FETCHES = 3;
 
 export function installGoogleSheetResponseCache() {
@@ -79,15 +81,23 @@ export function installGoogleSheetResponseCache() {
     if (inflight.has(key)) return inflight.get(key);
     const job = (async () => {
       await acquire();
+      let deadline;
       try {
         const config = {...init, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)};
-        const result = await nativeFetch(input, config);
-        // Copy each response exactly once so multiple consumers can read it.
-        const raw = Buffer.from(await result.arrayBuffer());
-        const metadata = {status:result.status, headers:[...result.headers.entries()], raw};
-        if (result.ok) keep(key, raw, result.headers);
-        return metadata;
+        // Bound the entire read, including the response body. A stalled body
+        // must release its slot so every tab does not wait behind it forever.
+        return await Promise.race([
+          (async()=>{
+            const result = await nativeFetch(input, config);
+            const raw = Buffer.from(await result.arrayBuffer());
+            const metadata = {status:result.status, headers:[...result.headers.entries()], raw};
+            if (result.ok) keep(key, raw, result.headers);
+            return metadata;
+          })(),
+          new Promise((_,reject)=>{deadline=setTimeout(()=>reject(new Error('Google Sheets read timed out for '+new URL(key).searchParams.get('sheet'))),UPSTREAM_TIMEOUT_MS);})
+        ]);
       } finally {
+        clearTimeout(deadline);
         release();
       }
     })();
