@@ -19,3 +19,17 @@ test('table has continuous rows without paging and calendar stays inside the vie
   assert.ok(p.left>=12&&p.left+p.width<=width-12);assert.ok(p.top>=12&&p.top+Math.min(490,p.maxHeight)<=756);
  }
 });
+test('creative comparisons exclude self, handle ties and unknown values, and rank costs in the right direction',()=>{
+ const c=vm.createContext({URL});vm.runInContext(source.slice(0,source.indexOf('function delta('))+'globalThis.compare=buildPeerComparisons;})();',c);
+ const rows=[{key:'a',current:{purchases:10,cpa:100,spend:1000}},{key:'b',current:{purchases:20,cpa:50,spend:500}},{key:'c',current:{purchases:30,cpa:25,spend:200}},{key:'unknown',current:{purchases:null,cpa:null}}];
+ const metrics=c.compare(rows),a=metrics.get('purchases').get('a');
+ assert.equal(a.rank,3);assert.equal(a.count,3);assert.equal(a.median,25);assert.equal(a.relativeDifference,-.6);
+ assert.equal(metrics.get('cpa').get('c').rank,1);assert.equal(metrics.get('cpa').get('c').median,75);
+ assert.equal(metrics.get('spend').get('a').rank,1);assert.equal(metrics.get('spend').get('a').neutral,true);
+ assert.equal(metrics.get('purchases').has('unknown'),false);
+ const tied=c.compare([{key:'a',current:{purchases:10}},{key:'b',current:{purchases:10}},{key:'c',current:{purchases:0}}]).get('purchases');
+ assert.equal(tied.get('a').rank,1);assert.equal(tied.get('b').rank,1);assert.equal(tied.get('c').rank,3);
+ const zero=c.compare([{key:'a',current:{purchases:1}},{key:'b',current:{purchases:0}}]).get('purchases');
+ assert.equal(zero.get('a').relativeDifference,null);assert.equal(zero.get('a').median,0);
+ const solo=c.compare([{key:'a',current:{purchases:10}}]).get('purchases').get('a');assert.equal(solo.count,1);assert.equal(solo.median,null);
+});
