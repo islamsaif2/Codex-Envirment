@@ -8,15 +8,17 @@ function dropGraph(stats){
  const rates=values.map(pct), drops=values.slice(1).map((v,i)=>Number.isFinite(v)&&v>=0&&values[i]>0?100*(1-v/values[i]):null);
  const color=d=>d==null?'#94a3b8':d>=50?'#dc2626':d>=40?'#ea580c':d>=25?'#ca8a04':'#16a34a';
  const fmt=v=>v==null?'—':v.toFixed(1)+'%';
+ const length=stats.videoLength;
+ const tick=i=>Number.isFinite(length)&&length>0?Number((length*i/4).toFixed(2))+'s':i*25+'%';
  const x=i=>42+i*70,y=v=>26+(100-Math.min(100,Math.max(0,v)))*1.15;
  let svg='<svg viewBox="0 0 350 218" width="100%" role="img" aria-label="Video retention and stage drop-off">';
  for(const n of [0,25,50,75,100])svg+='<line x1="32" x2="332" y1="'+y(n)+'" y2="'+y(n)+'" stroke="currentColor" opacity=".12"/><text x="27" y="'+(y(n)+4)+'" text-anchor="end" font-size="9" fill="currentColor">'+n+'%</text>';
- drops.forEach((d,i)=>{if(rates[i]!=null&&rates[i+1]!=null)svg+='<line x1="'+x(i)+'" y1="'+y(rates[i])+'" x2="'+x(i+1)+'" y2="'+y(rates[i+1])+'" stroke="'+color(d)+'" stroke-width="3.5" stroke-linecap="round"><title>'+i*25+'% to '+(i+1)*25+'% watched: '+fmt(d)+' lost</title></line>';});
- rates.forEach((v,i)=>{if(v!=null)svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="currentColor"><title>'+fmt(v)+' retained</title></circle><text x="'+x(i)+'" y="'+(y(v)-9)+'" text-anchor="middle" font-size="10" fill="currentColor">'+fmt(v)+'</text>';svg+='<text x="'+x(i)+'" y="158" text-anchor="middle" font-size="10" fill="currentColor">'+i*25+'%</text>';});
+ drops.forEach((d,i)=>{if(rates[i]!=null&&rates[i+1]!=null)svg+='<line x1="'+x(i)+'" y1="'+y(rates[i])+'" x2="'+x(i+1)+'" y2="'+y(rates[i+1])+'" stroke="'+color(d)+'" stroke-width="3.5" stroke-linecap="round"><title>'+tick(i)+' to '+tick(i+1)+': '+fmt(d)+' lost</title></line>';});
+ rates.forEach((v,i)=>{if(v!=null)svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="currentColor"><title>'+fmt(v)+' retained</title></circle><text x="'+x(i)+'" y="'+(y(v)-9)+'" text-anchor="middle" font-size="10" fill="currentColor">'+fmt(v)+'</text>';svg+='<text x="'+x(i)+'" y="158" text-anchor="middle" font-size="10" fill="currentColor">'+tick(i)+'</text>';});
  drops.forEach((d,i)=>{const mid=x(i)+35,c=color(d);svg+='<rect x="'+(mid-32)+'" y="170" width="64" height="26" rx="5" fill="'+c+'" opacity=".12"/><text x="'+mid+'" y="187" font-size="11" font-weight="700" text-anchor="middle" fill="'+c+'">'+(d==null?'—':fmt(d))+'</text>';});
  svg+='<text x="182" y="211" font-size="10" text-anchor="middle" fill="currentColor">Viewers lost between stages</text></svg>';
  const valid=drops.map((d,i)=>({d,i})).filter(p=>p.d!=null).sort((a,b)=>b.d-a.d), worst=valid[0];
- return '<div style="grid-column:1/-1;width:100%;min-width:0;text-align:left;padding:8px 0"><strong>Content drop off rate%</strong>'+svg+(worst?'<div style="font-size:12px;color:'+color(worst.d)+';font-weight:600">Biggest drop: '+fmt(worst.d)+' · '+worst.i*25+'%–'+(worst.i+1)*25+'% watched</div>':'<small>Stage data unavailable</small>')+'</div>';
+ return '<div style="grid-column:1/-1;width:100%;min-width:0;text-align:left;padding:8px 0"><strong>Content drop off rate%</strong>'+svg+(worst?'<div style="font-size:12px;color:'+color(worst.d)+';font-weight:600">Biggest drop: '+fmt(worst.d)+' · '+tick(worst.i)+'–'+tick(worst.i+1)+' watched</div>':'<small>Stage data unavailable</small>')+'</div>';
 }
 const safe=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:'';}catch{return '';}};
 const escCA=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -26,7 +28,11 @@ function summarize(rows){
  const ratio=(a,b)=>a!=null&&b>0?a/b:null;
  const weighted=(value,weight)=>{const a=rows.filter(r=>Number.isFinite(r[value])&&r[weight]>0);const w=a.reduce((s,r)=>s+r[weight],0);return w?a.reduce((s,r)=>s+r[value]*r[weight],0)/w:null;};
  const out=Object.fromEntries(['spend','purchases','messages','plays3','video25','video50','video75','video100','videoPlays','engagements','clicks'].map(k=>[k,sum(k)]));
- out.cpa=ratio(out.spend,out.purchases);out.cpc=ratio(out.spend,out.clicks);out.cpm=ratio(out.spend==null?null:1000*out.spend,sum('impressions'));out.ctr=ratio(sum('linkClicks'),sum('ctrWeight'));out.avgTime=weighted('avgTime','timeWeight');return out;
+ out.cpa=ratio(out.spend,out.purchases);out.cpc=ratio(out.spend,out.clicks);out.cpm=ratio(out.spend==null?null:1000*out.spend,sum('impressions'));out.ctr=ratio(sum('linkClicks'),sum('ctrWeight'));out.avgTime=weighted('avgTime','timeWeight');
+ const durations=rows.filter(r=>r.videoPlays>0);
+ const known=durations.map(r=>r.videoLength).filter(v=>Number.isFinite(v)&&v>0);
+ out.videoLength=known.length===durations.length&&known.length&&Math.max(...known)-Math.min(...known)<0.05?known[0]:null;
+ return out;
 }
 function groups(){
  const data=CA.data;if(!data)return [];
