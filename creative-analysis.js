@@ -1,5 +1,5 @@
 (()=>{
-const CA={data:null,loading:false,error:'',group:'ad',status:'all',sort:'spend',direction:'desc',search:'',metrics:['spend','purchaseShare','purchases','cpa','ctr','messages'],limit:24,request:0};
+const CA={data:null,loading:false,error:'',group:'ad',status:'all',sort:'spend',direction:'desc',search:'',metrics:['spend','purchaseShare','purchases','cpa','ctr','messages'],limit:24,request:0,view:'cards'};
 const defs={share:['% spend','percent',false],spend:['Amount spent','money',false],purchaseShare:['Contribution % to Purchases','percent',true],purchases:['Purchases','number',true],cpa:['Cost per purchase','money',false],ctr:['Link CTR (est.)','percent',true],cpm:['CPM (est.)','money',false],clicks:['Outbound clicks','number',true],cpc:['Cost / outbound click','money',false],messages:['Messaging conversations','number',true],plays3:['3-second video plays','number',true],video25:['Video plays at 25%','number',true],video50:['Video plays at 50%','number',true],video75:['Video plays at 75%','number',true],video100:['Video plays at 100%','number',true],avgTime:['Average video play time','seconds',true],videoPlays:['Video plays','number',true],engagements:['Post engagements','number',true]};
 const safe=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:'';}catch{return '';}};
 const escCA=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -43,7 +43,9 @@ function thumbnailSource(value){
   target.searchParams.set('id',id);target.searchParams.set('sz','w800');
   const resourceKey=u.searchParams.get('resourcekey');
   if(resourceKey)target.searchParams.set('resourcekey',resourceKey);
-  return '/api/creative-thumbnail?url='+encodeURIComponent(target.href);
+  // Private Drive images need the user's existing Google browser session.
+  // The Node server has no such cookies; proxy-first would always lose access.
+  return target.href;
  }catch{return original;}
 }
 
@@ -70,9 +72,10 @@ function handleImages(root){
        const original=img.dataset.caOriginal||img.currentSrc||img.src;
        img.dataset.caOriginal=original;
        const host=(()=>{try{return new URL(original).hostname.toLowerCase()}catch{return ''}})();
-       // Proxy only Meta image CDN URLs; no arbitrary remote hosts.
+       // Public Drive images may still work through the proxy when a browser
+       // blocks third-party images. Private ones need the signed-in browser.
        if(host==='fbcdn.net'||host.endsWith('.fbcdn.net')||
-          host==='cdninstagram.com'||host.endsWith('.cdninstagram.com')){
+          host==='cdninstagram.com'||host.endsWith('.cdninstagram.com')||host==='drive.google.com'){
          img.dataset.caProxyTried='yes';
          img.src='/api/creative-thumbnail?url='+encodeURIComponent(original);
          return;
@@ -84,6 +87,11 @@ function handleImages(root){
        const msg=document.createElement('span');
        msg.className='ca-image-error';
        msg.textContent='Preview unavailable · Check image or Drive file access';
+       const original=img.dataset.caOriginal||img.src;
+       if(safe(original)&&new URL(original).hostname==='drive.google.com'){
+         const link=document.createElement('a');link.href=original;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open image in Google Drive';
+         link.addEventListener('click',event=>event.stopPropagation());msg.append(document.createElement('br'),link);
+       }
        parent.append(msg);
      }
    };
@@ -103,19 +111,57 @@ function cardHeading(group){
  const objectiveBadge=objective?'<span class="ca-objective" title="'+escCA(objective)+'">'+escCA(objective)+'</span>':'';
  return '<div class="ca-heading"><h3 title="'+escCA(group.name)+'">'+escCA(group.name)+'</h3><div class="ca-heading-badges">'+objectiveBadge+'<span class="ca-status ca-status-'+status+'">'+label+'</span></div></div><div class="ca-hierarchy">'+line('Ad set',list('adset'))+line('Campaign',list('campaign'))+'</div>';
 }
+function calendarPlacement(anchor,panelHeight,width,height){
+ const gap=12,w=Math.max(1,Math.min(560,width-2*gap)),h=Math.min(panelHeight,Math.max(1,height-2*gap));
+ const below=anchor.bottom+8,above=anchor.top-h-8;
+ return {left:Math.max(gap,Math.min(anchor.left,width-w-gap)),top:Math.max(gap,Math.min(below+h>height-gap&&above>=gap?above:below,height-h-gap)),width:w,maxHeight:Math.max(1,height-2*gap)};
+}
+function bindCreativeCalendar(control){
+ bindClickCalendar(control,()=>[CA.start??dateFrom,CA.end??dateTo],(start,end)=>load(start,end));
+ CA.calendarCleanup?.();const cleanup=new AbortController();CA.calendarCleanup=()=>cleanup.abort();
+ const panel=control.querySelector('.calendar-body');
+ const position=()=>{
+  if(!control.open||!control.isConnected)return;
+  panel.style.position='fixed';panel.style.right='auto';panel.style.width=Math.max(1,Math.min(560,window.innerWidth-24))+'px';panel.style.maxHeight=Math.max(1,window.innerHeight-24)+'px';panel.style.overflow='auto';
+  const p=calendarPlacement(control.querySelector('summary').getBoundingClientRect(),panel.getBoundingClientRect().height,window.innerWidth,window.innerHeight);
+  panel.style.left=p.left+'px';panel.style.top=p.top+'px';
+ };
+ control.addEventListener('toggle',position,{signal:cleanup.signal});
+ window.addEventListener('resize',position,{signal:cleanup.signal});
+ window.addEventListener('scroll',position,{capture:true,passive:true,signal:cleanup.signal});
+ const observer=new ResizeObserver(position);observer.observe(panel);cleanup.signal.addEventListener('abort',()=>observer.disconnect());
+}
+function tableMarkup(all){
+ const labels={purchaseShare:'Purchases share',cpa:'Cost / purchase',ctr:'Link CTR (est.)',messages:'Conversations'};
+ const peaks=CA.metrics.map(k=>Math.max(0,...all.map(g=>g.current[k]??0)));
+ const headers=CA.metrics.map(k=>'<th scope="col" aria-sort="'+(CA.sort===k?(CA.direction==='desc'?'descending':'ascending'):'none')+'"><button data-ca-sort="'+k+'" title="Sort by '+escCA(defs[k][0])+'">'+escCA(labels[k]||defs[k][0])+(CA.sort===k?(CA.direction==='desc'?' ↓':' ↑'):' ↕')+'</button></th>').join('');
+ const rows=all.map((g,index)=>{
+  const i=index,ads=[...g.ads.values()],ad=ads.find(a=>thumbnailSource(a.thumbnail)),statuses=[...new Set(ads.map(a=>a.status||'unknown'))],status=statuses.length===1?statuses[0]:'mixed',campaigns=[...new Set(ads.map(a=>a.campaign).filter(Boolean))],campaign=campaigns.length===1?campaigns[0]:campaigns.length+' campaigns';
+  return '<tr><td><button class="ca-table-preview" data-ca-card="'+i+'" aria-label="Open '+escCA(g.name)+'">'+(ad?'<img loading="lazy" referrerpolicy="no-referrer" src="'+escCA(thumbnailSource(ad.thumbnail))+'" alt="'+escCA(g.name)+'">':'<span>No image</span>')+'</button></td><th scope="row"><button class="ca-table-name" data-ca-card="'+i+'" title="'+escCA(g.name)+'">'+escCA(g.name)+'</button><div class="ca-table-meta"><span class="ca-status ca-status-'+status+'">'+escCA(status[0].toUpperCase()+status.slice(1))+'</span><span>'+ads.length+' '+(ads.length===1?'ad':'ads')+'</span></div><small title="'+escCA(campaigns.join(', '))+'">'+escCA(campaign)+'</small></th>'+CA.metrics.map((k,j)=>{
+   const value=g.current[k],bar=Number.isFinite(value)&&peaks[j]>0?Math.max(0,Math.min(100,value/peaks[j]*100)):0;
+   return '<td class="ca-table-number"><div class="ca-table-value"><span class="ca-table-bar" style="width:'+bar.toFixed(1)+'%"></span><strong>'+display(k,value)+'</strong></div>'+delta(k,value,g.previous[k])+'</td>';
+  }).join('')+'</tr>';
+ }).join('');
+ return '<div class="ca-table-wrap"><table class="ca-table"><caption>Creative performance · bars compare values within each column; changes compare the previous equal-length period.</caption><colgroup><col style="width:72px"><col style="width:23%">'+CA.metrics.map(()=>'<col>').join('')+'</colgroup><thead><tr><th scope="col">Image</th><th scope="col">Creative / campaign</th>'+headers+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
 function draw(){if(page!=='Creative Analysis')return;
- const all=groups();const availableAds=CA.data?new Set(CA.data.records.filter(r=>r.date>=CA.data.start&&r.date<=CA.data.end).map(r=>r.id)).size:0;const shownAds=new Set(all.flatMap(g=>g.now.map(r=>r.id))).size;const choices=Object.entries(defs).map(([k,v])=>'<option value="'+k+'">'+escCA(v[0])+'</option>').join('');
- $('content').innerHTML='<section class="ca-workspace"><div class="ca-toolbar"><div class="ca-controls"><div class="range-pair"><span class="range-pair-label">Date</span><div id="ca-calendar">'+calendarControl(CA.start??dateFrom,CA.end??dateTo,true)+'</div></div><label>Ad status<select id="ca-status"><option value="active">Active ads</option><option value="all">All ads</option><option value="inactive">Inactive ads</option></select></label><label>Group by<select id="ca-group"><option value="ad">Ad</option><option value="name">Ad name</option><option value="adset">Ad set</option><option value="campaign">Campaign</option></select></label><label>Sort by<select id="ca-sort">'+choices+'</select></label><button id="ca-direction" class="btn" title="Reverse sort">'+(CA.direction==='desc'?'↓ Highest first':'↑ Lowest first')+'</button><input id="ca-search" type="search" placeholder="Search creative or campaign" aria-label="Search creatives" value="'+escCA(CA.search)+'"></div><div class="ca-metrics">'+CA.metrics.map((k,i)=>'<label><span>'+(i+1)+'</span><select data-ca-metric="'+i+'" aria-label="Card metric '+(i+1)+'">'+choices+'</select>'+(CA.metrics.length>1?'<button data-ca-remove="'+i+'" aria-label="Remove metric">×</button>':'')+'</label>').join('')+(CA.metrics.length<6?'<button id="ca-add" class="btn">+ Add metric</button>':'')+'</div></div><p class="ca-note">Meta creative performance · '+(CA.loading?'Loading…':Math.min(CA.limit,all.length)+' of '+all.length+' cards shown · '+shownAds+' of '+availableAds+' ads in selected dates'+(shownAds<availableAds?' · Some ads are hidden by filters':''))+(CA.data?' · Compared with '+CA.data.prevStart+' – '+CA.data.prevEnd:'')+' · Click a card for all metrics and the original ad.</p>'+(CA.error?'<div class="error">'+escCA(CA.error)+' <button id="ca-retry" class="btn">Retry</button></div>':'')+'<div class="ca-grid">'+all.slice(0,CA.limit).map((g,i)=>'<button class="ca-card" data-ca-card="'+i+'">'+media(g)+'<div class="ca-card-body">'+cardHeading(g)+CA.metrics.map(k=>'<div class="ca-metric"><span>'+escCA(defs[k][0])+'</span><b>'+display(k,g.current[k])+'</b>'+delta(k,g.current[k],g.previous[k])+'</div>').join('')+'</div></button>').join('')+'</div>'+(!CA.loading&&!CA.error&&!all.length?'<div class="empty">No creatives match these dates and filters. Try All ads to include ads with unknown status.</div>':'')+(all.length>CA.limit?'<button id="ca-more" class="btn">Load more creatives</button>':'')+'<p class="ca-note">Source: Meta &amp; GA4 Reporting. Blank metrics stay unavailable; totals are grouped by Ad ID, using the latest export per day. Estimated and weighted metrics are explained in card details.</p></section>';
- $('ca-status').value=CA.status;
- $('ca-status').onchange=e=>{CA.status=e.target.value;CA.limit=24;draw();};
- $('ca-group').value=CA.group;$('ca-sort').value=CA.sort;
+ const all=groups(),isTable=CA.view==='table';
+ const availableAds=CA.data?new Set(CA.data.records.filter(r=>r.date>=CA.data.start&&r.date<=CA.data.end).map(r=>r.id)).size:0,shownAds=new Set(all.flatMap(g=>g.now.map(r=>r.id))).size;
+ const choices=Object.entries(defs).map(([k,v])=>'<option value="'+k+'">'+escCA(v[0])+'</option>').join('');
+ const cards='<div class="ca-grid">'+all.slice(0,CA.limit).map((g,i)=>'<button class="ca-card" data-ca-card="'+i+'">'+media(g)+'<div class="ca-card-body">'+cardHeading(g)+CA.metrics.map(k=>'<div class="ca-metric"><span>'+escCA(defs[k][0])+'</span><b>'+display(k,g.current[k])+'</b>'+delta(k,g.current[k],g.previous[k])+'</div>').join('')+'</div></button>').join('')+'</div>';
+ const count=isTable?all.length:Math.min(CA.limit,all.length);
+ $('content').innerHTML='<section class="ca-workspace'+(isTable?' ca-table-mode':'')+(CA.columnsOpen?' ca-columns-open':'')+'"><div class="ca-toolbar"><div class="ca-controls"><div class="range-pair"><span class="range-pair-label">Date</span><div id="ca-calendar">'+calendarControl(CA.start??dateFrom,CA.end??dateTo,true)+'</div></div><label>Ad status<select id="ca-status"><option value="active">Active ads</option><option value="all">All ads</option><option value="inactive">Inactive ads</option></select></label><label>Group by<select id="ca-group"><option value="ad">Ad</option><option value="name">Ad name</option><option value="adset">Ad set</option><option value="campaign">Campaign</option></select></label><label>Sort by<select id="ca-sort">'+choices+'</select></label><button id="ca-direction" class="btn" title="Reverse sort">'+(CA.direction==='desc'?'↓ Highest first':'↑ Lowest first')+'</button><input id="ca-search" type="search" placeholder="Search creative or campaign" aria-label="Search creatives" value="'+escCA(CA.search)+'"><div class="ca-view-toggle" role="group" aria-label="Creative layout">'+['cards','table'].map(v=>'<button class="btn" data-ca-view="'+v+'" aria-pressed="'+(CA.view===v)+'">'+(v==='cards'?'Cards':'Table')+'</button>').join('')+'</div>'+(isTable?'<button class="btn" id="ca-columns-toggle" aria-expanded="'+Boolean(CA.columnsOpen)+'">Columns ('+CA.metrics.length+')</button>':'')+'</div><div class="ca-metrics">'+CA.metrics.map((k,i)=>'<label><span>'+(i+1)+'</span><select data-ca-metric="'+i+'" aria-label="Metric '+(i+1)+'">'+choices+'</select>'+(CA.metrics.length>1?'<button data-ca-remove="'+i+'" aria-label="Remove metric">×</button>':'')+'</label>').join('')+(CA.metrics.length<6?'<button id="ca-add" class="btn">+ Add metric</button>':'')+'</div></div><p class="ca-note">Meta creative performance · '+(CA.loading?'Loading…':count+' of '+all.length+' '+(isTable?'rows':'cards')+' shown · '+shownAds+' of '+availableAds+' ads in selected dates'+(shownAds<availableAds?' · Some ads are hidden by filters':''))+(CA.data?' · Compared with '+CA.data.prevStart+' – '+CA.data.prevEnd:'')+' · Click a creative for all metrics and the original ad.</p>'+(CA.error?'<div class="error">'+escCA(CA.error)+' <button id="ca-retry" class="btn">Retry</button></div>':'')+(isTable?tableMarkup(all):cards)+(!CA.loading&&!CA.error&&!all.length?'<div class="empty">No creatives match these dates and filters. Try All ads to include ads with unknown status.</div>':'')+(!isTable&&all.length>CA.limit?'<button id="ca-more" class="btn">Load more creatives</button>':'')+'<p class="ca-note">Source: Meta &amp; GA4 Reporting. Blank metrics stay unavailable; totals are grouped by Ad ID, using the latest export per day. Estimated and weighted metrics are explained in creative details.</p></section>';
+ $('ca-status').value=CA.status;$('ca-group').value=CA.group;$('ca-sort').value=CA.sort;
+ const reset=()=>{CA.limit=24;draw();};
+ $('ca-status').onchange=e=>{CA.status=e.target.value;reset();};$('ca-group').onchange=e=>{CA.group=e.target.value;reset();};
+ $('ca-sort').onchange=e=>{CA.sort=e.target.value;reset();};$('ca-direction').onclick=()=>{CA.direction=CA.direction==='desc'?'asc':'desc';reset();};$('ca-search').onchange=e=>{CA.search=e.target.value;reset();};
+ document.querySelectorAll('[data-ca-view]').forEach(el=>el.onclick=()=>{CA.view=el.dataset.caView;draw();});
  document.querySelectorAll('[data-ca-metric]').forEach(el=>{el.value=CA.metrics[+el.dataset.caMetric];el.onchange=()=>{CA.metrics[+el.dataset.caMetric]=el.value;draw();};});
  document.querySelectorAll('[data-ca-remove]').forEach(el=>el.onclick=()=>{CA.metrics.splice(+el.dataset.caRemove,1);draw();});
- document.querySelectorAll('[data-ca-card]').forEach(el=>el.onclick=()=>openDetails(all[+el.dataset.caCard]));handleImages($('content'));
- bindClickCalendar($('ca-calendar').querySelector('.click-calendar'),
-   ()=>[CA.start??dateFrom,CA.end??dateTo],(start,end)=>load(start,end));
- $('ca-group').onchange=e=>{CA.group=e.target.value;CA.limit=24;draw();};$('ca-sort').onchange=e=>{CA.sort=e.target.value;draw();};$('ca-direction').onclick=()=>{CA.direction=CA.direction==='desc'?'asc':'desc';draw();};
- $('ca-search').onchange=e=>{CA.search=e.target.value;CA.limit=24;draw();};
+ document.querySelectorAll('[data-ca-card]').forEach(el=>el.onclick=()=>openDetails(all[+el.dataset.caCard]));
+ document.querySelectorAll('[data-ca-sort]').forEach(el=>el.onclick=()=>{CA.direction=CA.sort===el.dataset.caSort&&CA.direction==='desc'?'asc':'desc';CA.sort=el.dataset.caSort;reset();});
+ if($('ca-columns-toggle'))$('ca-columns-toggle').onclick=()=>{CA.columnsOpen=!CA.columnsOpen;draw();};
+ handleImages($('content'));bindCreativeCalendar($('ca-calendar').querySelector('.click-calendar'));
  if($('ca-add'))$('ca-add').onclick=()=>{CA.metrics.push(Object.keys(defs).find(k=>!CA.metrics.includes(k))||'spend');draw();};
  if($('ca-more'))$('ca-more').onclick=()=>{CA.limit+=24;draw();};if($('ca-retry'))$('ca-retry').onclick=()=>load(CA.start??dateFrom,CA.end??dateTo);
 }

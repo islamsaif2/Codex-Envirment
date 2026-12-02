@@ -1,5 +1,5 @@
-import fs from 'node:fs/promises';
-export async function answerRegistry(){return JSON.parse(await fs.readFile(new URL('../config/demo-onboarding.json',import.meta.url),'utf8'));}
+import {readSettingsFile} from './settings-file.mjs';
+export async function answerRegistry(){return readSettingsFile(new URL('../config/demo-onboarding.json',import.meta.url));}
 export async function translateChoices(selections){
  const registry=await answerRegistry();if(!Array.isArray(selections)||selections.length>100)throw Error('Selections must be a bounded array');const seen=new Set(),normalized={};
  for(const s of selections){if(seen.has(s.questionId))throw Error('Duplicate question');seen.add(s.questionId);const q=registry.questions.find(q=>q.id===s.questionId);if(!q)throw Error('Unknown question');const option=q.options.find(o=>o.key===s.optionKey);if(!option)throw Error('Option does not belong to this question');normalized[q.id]={value:option.value,label:option.label,mode:'demo',usableAsVerifiedFact:false};}

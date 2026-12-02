@@ -35,8 +35,9 @@ export async function businessCenter(businessId='ultramedix'){
  const entry={signature,pending:null};
  // Share the same read and calculation across the page, chat and report APIs.
  entry.pending=(async()=>{
+  const registry=await answerRegistry();
   const snapshot=await readBusinessFile(paths.snapshot,{sources:{}});
-  return buildBusinessCenter(snapshot,await answerRegistry());
+  return buildBusinessCenter(snapshot,registry);
  })();
  centerCache.set(businessId,entry);
  while(centerCache.size>2)centerCache.delete(centerCache.keys().next().value);

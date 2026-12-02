@@ -302,8 +302,8 @@ async function creativeThumbnailResponse(source){
     if(!location)return Response.json({error:"Drive thumbnail redirect missing"},{status:502});
     const next=new URL(location,fetchURL);
     const host=next.hostname.toLowerCase();
-    if(next.protocol!=="https:"||next.username||next.password||
-       !(host==="googleusercontent.com"||host.endsWith(".googleusercontent.com")))
+    if(next.protocol!=="https:"||next.username||next.password||(next.port&&next.port!=="443")||
+       !(host==="googleusercontent.com"||host.endsWith(".googleusercontent.com")||host.endsWith('.fife.usercontent.google.com')))
       return Response.json({error:"Drive thumbnail is unavailable or requires sign-in"},{status:403});
     fetchURL=next;
   }

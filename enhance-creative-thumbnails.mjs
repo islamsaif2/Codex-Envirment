@@ -14,6 +14,9 @@ html=html.replace(/<script[^>]*>([\s\S]*?)<\/script>/g,(tag,script)=>{
  return '<script>'+creative+'</script>';
 });
 if(replaced!==1)throw Error('Expected exactly one Creative Analysis tab');
+const styles=fs.readFileSync(new URL('./creative-analysis.css',import.meta.url),'utf8');
+html=html.replace(/<style id="ultra-creative-styles">[\s\S]*?<\/style>/g,'');
+html=html.replace('</head>','<style id="ultra-creative-styles">'+styles+'</style></head>');
 worker=worker.replace(match[0],()=> 'const APP_HTML_B64 = "'+Buffer.from(html).toString('base64')+'"');
 fs.writeFileSync(target,worker);
 console.log('Creative Analysis: Google Drive thumbnail links supported.');
