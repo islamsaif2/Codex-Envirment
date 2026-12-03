@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+let worker=fs.readFileSync('worker.mjs','utf8');
+const match=worker.match(/const APP_HTML_B64 = "([^"]+)"/);
+if(!match)throw Error('Paid vs organic: HTML missing');
+let html=Buffer.from(match[1],'base64').toString('utf8');
+const js=fs.readFileSync('paid-organic.js','utf8'),css=fs.readFileSync('paid-organic.css','utf8');
+new vm.Script(js);
+html=html.replace('</head>','<style id="paid-organic-styles">'+css+'</style></head>');
+html=html.replace('</body>','<script>'+js+'</script></body>');
+worker=worker.replace(match[0],()=> 'const APP_HTML_B64 = "'+Buffer.from(html).toString('base64')+'"');
+fs.writeFileSync('worker.mjs',worker);
+console.log('Paid vs organic: attribution selector and Unknown visibility installed');

@@ -9,7 +9,7 @@ test('Drive thumbnails use the signed-in browser; resource keys survive normaliz
 test('built dashboard serves the maintained Drive thumbnail renderer exactly once',()=>{
  const worker=fs.readFileSync(new URL('../worker.mjs',import.meta.url),'utf8'),html=Buffer.from(worker.match(/const APP_HTML_B64 = "([^"]+)"/)[1],'base64').toString();
  const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);for(const s of scripts)new vm.Script(s);
- const creative=scripts.filter(s=>s.includes('const CA='));assert.equal(creative.length,1);assert.equal(creative[0].trim(),source.trim());assert.ok(!creative[0].includes('contentDrop'));
+ const creative=scripts.filter(s=>s.includes('const CA='));assert.equal(creative.length,1);assert.equal(creative[0].trim(),source.trim());assert.equal((creative[0].match(/function retentionGraph\(/g)||[]).length,1);
 });
 test('table has continuous rows without paging and calendar stays inside the viewport',()=>{
  const c=vm.createContext({URL});vm.runInContext(source.slice(0,source.indexOf('function draw('))+'globalThis.layout={calendarPlacement};})();',c);

@@ -130,6 +130,7 @@
    return wrapper.innerHTML;
  }
  function remoteMarkup(key,month){
+   if(key==='paidOrganicMix')return '<div class="db-v7-remote" data-db-v7-month="'+E(month)+'" data-db-v7-key="paidOrganicMix"><small>Loading attribution…</small></div>';
    const cacheKey=businessId+'|'+month;
    const entry=remoteCache.get(cacheKey);
    if(!entry)return '<div class="db-v7-remote" data-db-v7-month="'+E(month)+'" data-db-v7-key="'+E(key)+'"><small>Loading monthly data when visible…</small></div>';
