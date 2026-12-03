@@ -18,19 +18,46 @@ function inventoryNumber(value) {
   const n=Number(String(value).replace(/,/g,''));
   return Number.isFinite(n)?Math.max(0,n):null;
 }
-function estimateInventoryDemand(eligible,day) {
+function estimateInventoryDemand(eligible,day,period='adaptive') {
   const time=Date.parse(day); const distance=x=>(time-(x.time??Date.parse(x.date)))/86400000;
-  const recent=eligible.filter(x=>distance(x)>=1&&distance(x)<=28);
-  const older=eligible.filter(x=>distance(x)>28&&distance(x)<=118);
+  const recent=eligible.filter(x=>distance(x)>=1&&distance(x)<=30);
+  const older=eligible.filter(x=>distance(x)>30&&distance(x)<=90);
   const rate=rows=>rows.reduce((n,x)=>n+x.units,0)/rows.length;
   const hasRecent=recent.length>=7,hasOlder=older.length>=14;
   const age=eligible.length?distance(eligible.at(-1)):null;
+  if(period!=='adaptive'){
+    const days=Number(period)||365,rows=eligible.filter(x=>distance(x)>=1&&distance(x)<=days),minimum=days===7?3:days===30?7:14;
+    return {demand:rows.length>=minimum?rate(rows):null,model:'Last '+days+' eligible days',age,confidence:rows.length>=minimum?'Historical estimate':'Insufficient Data',eligibleDays:rows.length};
+  }
   if(hasRecent&&hasOlder)return {demand:.7*rate(recent)+.3*rate(older),model:'70/30',age,confidence:'Reliable'};
   if(hasRecent)return {demand:rate(recent),model:'Recent only',age,confidence:'Recent only'};
   if(hasOlder)return {demand:rate(older),model:'Historical fallback',age,confidence:age>60?'Low confidence':'Historical fallback'};
-  const fallback=eligible.filter(x=>distance(x)>28&&distance(x)<=365).slice(-90);
+  const fallback=eligible.filter(x=>distance(x)>30&&distance(x)<=365).slice(-90);
   if(fallback.length>=14)return {demand:rate(fallback),model:'Historical fallback',age,confidence:'Low confidence'};
   return {demand:null,model:'Insufficient Data',age,confidence:'Insufficient Data'};
+}
+function adaptiveInventoryDemand(eligible,day,rapid,period='adaptive'){
+  const historical=estimateInventoryDemand(eligible,day,period),age=rapid?(Date.parse(day)-Date.parse(rapid.date))/86400000:Infinity;
+  if(age<1||age>30)return {...historical,baseline:historical.demand,rapid:null};
+  // A stock decrement alone is not demand. rapid is created only from aligned
+  // order quantities and consecutive, reconciling closing stock observations.
+  const weight=rapid.units/(rapid.units+5)*Math.pow(.5,(age-1)/7);
+  const baseline=historical.demand;
+  const demand=baseline===null?rapid.rate*weight:baseline+Math.max(0,rapid.rate-baseline)*weight;
+  return {...historical,demand,baseline,model:demand>(baseline??0)?'Adaptive sell-out':'Historical estimate',confidence:'Sell-out estimate',rapid:{...rapid,age,weight}};
+}
+function detectInventorySellout(window){
+  if(!window.length||window.at(-1).stock!==0)return null;
+  // Trim inactive days before the first sale; never divide by stockout days.
+  const first=window.findIndex(r=>r.units>0);if(first<0)return null;
+  const rows=window.slice(first);if(rows.length>7||!rows.every(r=>r.exact&&Number.isFinite(r.opening)&&r.opening>0))return null;
+  for(let i=0;i<rows.length;i++){
+    const r=rows[i];if(i&&Date.parse(r.date)-Date.parse(rows[i-1].date)!==86400000)return null;
+    if(Math.abs(r.opening-r.units-r.stock)>Math.max(1,.1*r.units))return null;
+  }
+  const units=rows.reduce((n,r)=>n+r.units,0),opening=rows[0].opening;
+  if(units<5||units<opening*.9||units>opening*1.1)return null;
+  return {date:rows.at(-1).date,units,days:rows.length,rate:units/rows.length};
 }
 function buildMonthlyInventory(history,orderRows,today) {
   const variants=new Map();
@@ -106,7 +133,7 @@ function buildMonthlyInventory(history,orderRows,today) {
     const key=inventoryKey(variant.product);
     if(!groups.has(key))groups.set(key,{name:variant.product,variants:[]});
     groups.get(key).variants.push(variant);
-    const eligible=[],series=new Map();
+    const eligible=[],series=new Map(),selloutWindow=[];let rapid=null;
     const keys=[...variant.stock.keys()].sort();
     const start=variant.salesStart&&variant.salesStart<keys[0]?variant.salesStart:keys[0];
     variant.start=start;
@@ -114,17 +141,26 @@ function buildMonthlyInventory(history,orderRows,today) {
     const end=keys.at(-1),units=sales.get(variant.id)||new Map();
     for(let date=start;date<=end;date=new Date(Date.parse(date)+86400000).toISOString().slice(0,10)){
       const stock=variant.conflicts.has(date)?null:variant.stock.get(date)??null;
-      const estimate=estimateInventoryDemand(eligible,date);
-      series.set(date,{stock,...estimate});
+      const estimate=adaptiveInventoryDemand(eligible,date,rapid);
       // Closing snapshots cannot certify intraday availability. Require positive
       // consecutive observations, enough closing stock and no observed sellout.
       const yesterday=new Date(Date.parse(date)-86400000).toISOString().slice(0,10);
       const previous=variant.conflicts.has(yesterday)?null:variant.stock.get(yesterday);
       const unitsToday=units.get(date)||0;
+      const exact=!uncertainSales.has(variant.id+'|'+date)&&!variant.ambiguous;
+      // Previous close approximates opening stock; closing stock plus sold units
+      // accommodates observed replenishment without counting sold units as lost.
+      const capacity=Number.isFinite(stock)&&Number.isFinite(previous)&&exact?Math.max(previous,stock+unitsToday):null;
+      series.set(date,{stock,capacity,units:unitsToday,...estimate});
+      if(!exact||stock===null||!Number.isFinite(previous)||stock>previous||Math.abs(previous-unitsToday-stock)>Math.max(1,.1*unitsToday))selloutWindow.length=0;
+      selloutWindow.push({date,stock,opening:previous,units:unitsToday,exact});if(selloutWindow.length>7)selloutWindow.shift();
+      const detected=detectInventorySellout(selloutWindow);if(detected)rapid=detected;
       const threshold=estimate.demand??(eligible.length?eligible.slice(-28).reduce((n,r)=>n+r.units,0)/Math.min(28,eligible.length):1);
       if(!uncertainSales.has(variant.id+'|'+date)&&!variant.ambiguous&&stock>0&&previous>0&&stock>=Math.max(1,threshold,unitsToday)&&previous>=Math.max(1,threshold))eligible.push({date,time:Date.parse(date),units:unitsToday});
     }
     variant.series=series;
+    variant.stockThrough=keys.filter(date=>!variant.conflicts.has(date)).at(-1)||null;
+    variant.forecasts=Object.fromEntries(['adaptive','7','30','60','0'].map(period=>[period,adaptiveInventoryDemand(eligible,today,rapid,period)]));
   }
   const products=[];
   for(const [key,product] of groups){
@@ -144,11 +180,11 @@ function buildMonthlyInventory(history,orderRows,today) {
           const r=v.series?.get(date);
           if(!r||r.stock===null){full=false;continue;}
           observed++;stock+=r.stock;
-          if(r.demand===null||v.ambiguous)continue;
+          if(r.demand===null||v.ambiguous||r.capacity===null)continue;
           demandDays++;modelled++;demand+=r.demand;dayDemand+=r.demand;
-          served+=Math.min(r.stock,r.demand);
-          available+=r.stock>=r.demand?r.demand:0;
-          lost+=Math.max(0,r.demand-r.stock);dayLost+=Math.max(0,r.demand-r.stock);
+          served+=Math.min(r.capacity,r.demand);
+          available+=r.capacity>=r.demand?r.demand:0;
+          lost+=Math.max(0,r.demand-r.capacity);dayLost+=Math.max(0,r.demand-r.capacity);
           confidence.add(r.confidence);
         }
         if(full){complete++;stockSum+=stock;}
@@ -158,13 +194,13 @@ function buildMonthlyInventory(history,orderRows,today) {
       const enough=coverage>=.7&&modelCoverage>=.7;
       products.push({name:product.name,month,avgStock:coverage>=.7&&complete?stockSum/complete:null,
         coverage:enough&&demand>0?served/demand:null,availability:enough&&demand>0?available/demand:null,
-        lostUnits:enough?lost:null,unitsSold:sold.get(key+'|'+month)||0,unitsSoldExact:!badUnits.has(key+'|'+month),
+        lostUnits:demandDays?lost:null,lostUnitsPartial:modelCoverage<.9,unitsSold:sold.get(key+'|'+month)||0,unitsSoldExact:!badUnits.has(key+'|'+month),
         snapshotCoverage:coverage,modelCoverage,completeDays:complete,completeDayCoverage:expectedDates?complete/expectedDates:0,observedVariantDays:observed,expectedVariantDays:expected,
-        confidence:!enough?'Insufficient Data':confidence.has('Low confidence')?'Low confidence':confidence.has('Historical fallback')?'Historical fallback':coverage<.9||complete<.9*expectedDates?'Partial history':'Reliable',
+        confidence:!enough?(demandDays?'Partial estimate':'Insufficient Data'):confidence.has('Sell-out estimate')?'Sell-out estimate':confidence.has('Low confidence')?'Low confidence':confidence.has('Historical fallback')?'Historical fallback':coverage<.9||complete<.9*expectedDates?'Partial history':'Reliable',
         daily});
     }
   }
-  return {products,duplicateConflicts,asOf:today,historyResolution:'Product + normalized size; most complete record takes precedence per date. Equal-completeness conflicts remain unknown.',method:'Conditional 70/30 · recent 28d ≥7 eligible days; older preceding 90d ≥14. Historical fallback ≤365d. Closing-snapshot approximation.'};
+  return {products,variants:[...variants.values()].map(v=>({product:v.product,size:v.size,stockThrough:v.stockThrough||null,forecasts:v.forecasts||{}})),duplicateConflicts,asOf:today,historyResolution:'Product + normalized size; most complete record takes precedence per date. Equal-completeness conflicts remain unknown.',method:'Adaptive 70/30: latest 30 days ≥7 eligible days; preceding 60 days ≥14. Verified 1–7 day sell-outs ≥5 units receive a quantity-shrunk boost, half-life 7 days, expires after 30 days. Lost units use estimated available capacity, not closing stock alone. Historical fallback ≤365 days. Daily-snapshot approximation.'};
 }
 async function readMonthlyInventory(env,business) {
   const key=business.spreadsheetId,old=inventoryMonthlyCache.get(key);

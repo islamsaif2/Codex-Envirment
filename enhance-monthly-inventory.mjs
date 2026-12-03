@@ -20,7 +20,10 @@ source=source.slice(0,index)+`      if(path==='/api/inventory-monthly'&&request.
 const m=source.match(/const APP_HTML_B64 = "([^"]+)"/);
 let html=Buffer.from(m[1],'base64').toString();
 html=html.replace('</head>',()=>'<style>'+fs.readFileSync('monthly-inventory.css','utf8')+'</style></head>');
+html=html.replace('</head>',()=>'<style>'+fs.readFileSync('inventory-demand.css','utf8')+'</style></head>');
+html=html.replace('</body>',()=>'<script>'+fs.readFileSync('inventory-demand-notes.js','utf8')+'</script></body>');
 html=html.replace('</body>',()=>'<script>'+fs.readFileSync('monthly-inventory-ui.js','utf8')+'</script></body>');
+html=html.replace('</body>',()=>'<script>'+fs.readFileSync('inventory-demand-ui.js','utf8')+'</script></body>');
 for(const [,script] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi))new vm.Script(script);
 source=source.replace(m[0],()=> 'const APP_HTML_B64 = "'+Buffer.from(html).toString('base64')+'"');
 fs.writeFileSync('worker.mjs',source);

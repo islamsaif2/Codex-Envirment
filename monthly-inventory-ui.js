@@ -12,10 +12,10 @@ const monthlyInventoryFields={
 function monthlyInventoryNotes(){
  const notes=[
   'AVG Daily Stock: Your average daily stock across all sizes. For example, 10 units one day and 30 the next gives 20. Only days with complete stock records are included.',
-  'Demand-Weighted Availability: For each day in the month, we check whether each size had enough stock to meet its estimated daily demand. Days when popular sizes had enough stock count more toward the percentage; less-demanded sizes count less. Demand is estimated from the previous 28 days and the 90 days before those, using days with enough stock.',
-  'Lost Units: Estimated demand that stock could not cover. If demand was 10 units and stock was 2, the estimate is 8. These are estimated missed units, not confirmed lost sales.',
+  'Demand-Weighted Availability: Each size is weighted by its estimated demand. Stock in XL cannot hide a sold-out M. Monthly Stock Health: Very bad below 50%; Bad 50–under 70%; Average 70–under 80%; Good 80–under 90%; Perfect 90–100%. At least 70% snapshot and demand coverage is required for this percentage.',
+  'Lost Units: Estimated demand minus estimated stock available during each day, floored at zero. Available stock uses the greater of previous closing stock or current closing stock plus recorded units sold. Units already sold are not counted as lost. Missing or ambiguous size/quantity records remain unknown. Partial estimates cover only usable variant-days and are never scaled up to fill gaps; these are estimated missed units, not confirmed lost sales.',
   'Units Sold: Units identified in Shopify orders. ≥93 means at least 93 are confirmed; some orders contain several products without saying how many of each were bought.',
-  'Demand estimate: We use sales from days with enough stock: 70% from the previous 28 days and 30% from the 90 days before those. We need 7 usable recent days and 14 older days. If recent weeks were sold out, we use usable older history. Daily stock records cannot show every stockout during the day. Missing records stay unknown; older estimates have lower confidence.'
+  ...inventoryDemandNotes()
  ];
  return '<div class="monthly-inventory-notes">'+notes.map(text=>'<span title="'+esc(text)+'">'+esc(text)+'</span>').join('')+'</div>';
 }
@@ -35,6 +35,7 @@ function loadMonthlyInventory(){
   monthlyInventoryState.loading=false;
   if(page===dayBusinessTitle)renderDayBusiness();
   else if(page==='Products & Page Analysis')renderProductAnalysis();
+  else if(page==='Inventory')renderInventory();
  });
 }
 function monthlyInventoryName(value){return String(value??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
@@ -44,7 +45,7 @@ function monthlyInventoryItem(name,month){
 function monthlyInventoryDisplay(row,key){
  if(!row||!Number.isFinite(row[key]))return 'Insufficient Data';
  if(['coverage','availability'].includes(key))return pct(row[key]);
- return (key==='unitsSold'&&row.unitsSoldExact===false?'≥ ':'')+Number(row[key]).toLocaleString('en',{maximumFractionDigits:key==='unitsSold'?0:1});
+ return (key==='unitsSold'&&row.unitsSoldExact===false?'≥ ':'')+Number(row[key]).toLocaleString('en',{maximumFractionDigits:key==='unitsSold'?0:1})+(key==='lostUnits'&&row.lostUnitsPartial?' (partial)':'');
 }
 function monthlyInventoryTooltip(row){
  if(!row||!Number.isFinite(row.snapshotCoverage))return monthlyInventoryState.error?'History source unavailable':'Historical metrics are loading or unavailable';

@@ -1,0 +1,32 @@
+/* Give each inventory table enough width for meaningful labels and product names. */
+body #content .inv-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))!important;gap:14px!important;align-items:start!important;width:100%}
+body #content .inv-grid>.inv-product{width:100%!important;min-width:0!important;max-width:none!important;padding:0!important}
+body #content:has(.inv-grid)>.banner{padding:6px 10px;margin:0 0 8px;font-size:11px;min-height:0}
+body #content:has(.inv-grid)>.inv-legend{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 0 12px!important}
+body #content:has(.inv-grid)>.inv-legend>div{padding:8px 10px!important;border-radius:8px!important;min-height:0!important}
+body #content:has(.inv-grid)>.inv-legend strong{font-size:12px!important;line-height:1.3}
+body #content:has(.inv-grid)>.inv-legend small{font-size:10px!important;margin-top:3px!important}
+body #content .inv-heading{gap:8px;margin:0 0 6px;align-items:center}
+body #content .inv-heading h3{font-size:16px;margin:0}
+.inv-actions label{display:flex;align-items:center;gap:8px;font-size:12px;flex-wrap:wrap}
+.inv-actions select{font-size:12px;padding:6px 10px;max-width:100%}
+.inv-demand-notes{margin:6px 0 12px;font-size:12px;line-height:1.6;max-width:100%}
+.inv-demand-notes>summary{width:fit-content;cursor:pointer;padding:5px 10px;font-size:11px}
+.inv-demand-notes[open]{padding:10px 12px;border:1px solid var(--line,#dbe2ed);border-radius:8px}
+.inv-demand-notes p{max-width:1100px;margin:8px 0}
+body #content .inv-product-head{padding:10px!important;gap:9px!important;align-items:center;min-height:74px!important}
+body #content .inv-product-title h4{font-size:13px!important;line-height:1.4!important;overflow-wrap:normal!important;word-break:normal;align-items:baseline}
+body #content .inv-product-title small{font-size:10px;line-height:1.4;overflow-wrap:normal}
+body #content .inv-thumbnail{width:40px;height:46px;flex-basis:40px}
+body #content .inv-total{min-width:36px;max-width:15%}
+body #content .inv-table{font-size:12px!important;line-height:1.4!important;table-layout:fixed}
+body #content .inv-table th,body #content .inv-table td{padding:7px 5px!important;overflow-wrap:normal!important;word-break:normal}
+body #content .inv-table thead th{white-space:normal!important;font-size:11px!important;line-height:1.4!important;vertical-align:middle}
+body #content .inv-table thead th.inv-variant-col{width:30%}
+body #content .inv-table thead th.inv-stock-col{width:13%}
+body #content .inv-table thead th.inv-orders-col{width:24%}
+body #content .inv-table thead th.inv-days-left{width:33%}
+body #content .inv-table tbody th>small:not(.inv-state){font-size:9px;overflow-wrap:anywhere!important;color:var(--muted,#64748b)}
+body #content .inv-table small.inv-state{font-size:10px;line-height:1.35;align-items:baseline;gap:4px}
+body #content .inv-table td.inv-stock-value,body #content .inv-table td.inv-days-left{font-size:12px;white-space:nowrap!important}
+@media(max-width:600px){body #content:has(.inv-grid)>.inv-legend{grid-template-columns:1fr!important}.inv-actions{width:100%}.inv-actions label{align-items:flex-start;flex-direction:column}body #content .inv-product-title h4{font-size:12px!important}}
