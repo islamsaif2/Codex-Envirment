@@ -113,3 +113,17 @@ by `enhance-price-analysis.mjs` during `npm run build`.
 Render uses the `main` branch, `npm install && node assemble.mjs` as its build command, and `npm start` as its start command; these are defined in `render.yaml`. The deployment runs the same assembly scripts as `npm run dev`. Render may be serving an older commit until a new production deployment completes, so compare the deployed commit with `git rev-parse HEAD` when checking version parity.
 
 The worker-compatible API runs in Node with in-memory caching. Render Free may sleep when inactive; the first request after waking can be slower.
+
+## Raw marketing source mapping
+
+The active dashboard reads `Raw Ga4 & Meta Ads Data` directly:
+
+- Ads and creative inputs: `A2:AD` (headers 2, data 3).
+- Platform/placement inputs: `AM2:AS`.
+- GA4 regional inputs: `AX2:BI`.
+
+`raw-reporting-adapter.mjs` preserves the previous reporting-view contract: last physical date/ad revision, creative purchase shares, estimated impressions, weighted CTR/CPM and video-time denominators, global latest valid thumbnails, and objective/status selection. Existing dashboard metric formulas are unchanged. The source mapping note for `marketing.ga4Source` includes `sheetId=<raw-tab-id>` for that workbook.
+
+GA4's raw date column contains mixed date and numeric serial cells. Its native, date-only CSV export restores dates omitted by Google Visualization's inferred column type; all metric values still come from the original full-precision JSON read. Date/metric alignment is checked, and a shifted concurrent import is retried rather than accepted.
+
+The retired reporting worksheet is not a runtime dependency. Existing cached raw-compatible snapshots may still supply last-good data under the original fallback policy. `verification/` contains local audit inputs only and is excluded from version control.

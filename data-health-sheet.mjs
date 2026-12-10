@@ -5,7 +5,7 @@ const days=r=>`ARRAYFORMULA(IFERROR(INT(${r}),IFERROR(DATEVALUE(LEFT(TO_TEXT(${r
 const filled=r=>`(LEN(TO_TEXT(${r}))>0)`;
 const count=c=>`IFERROR(SUMPRODUCT(--(${c})),0)`;
 const latest=(range,filter)=>`LET(dayValues,${days(range)},latestDay,IFERROR(MAX(${filter?`FILTER(dayValues,${filter})`:'dayValues'}),0),IF(latestDay=0,"",latestDay))`;
-const raw='Raw Ga4 & Meta Ads Data',report='Meta & GA4 Reporting',order='Order Tracking Details',inv='Inventory Tracking';
+const raw='Raw Ga4 & Meta Ads Data',order='Order Tracking Details',inv='Inventory Tracking';
 const oa=col(order,'A',2),ob=col(order,'B',2),om=col(order,'M',2),os=col(order,'AM',2);
 const activeIds=`FILTER(${col(inv,'A',2)},${col(inv,'A',2)}<>"",${col(inv,'E',2)}="ACTIVE",${col(inv,'F',2)}=TRUE)`;
 const active=`(${col(inv,'A',2)}<>"")*(${col(inv,'E',2)}="ACTIVE")*(${col(inv,'F',2)}=TRUE)`;
@@ -16,7 +16,7 @@ const specs=[
  {id:'ga4_raw',name:'GA4 - raw daily performance',sheet:raw,date:'AX',start:3,field:'AY',sync:'AX1',note:'Today-dated GA4 sessions are observed activity, not a completed daily export.',action:'Check the GA4 import section AX:BI and its source connection.'},
  {id:'meta_raw',name:'Meta daily performance',sheet:raw,date:'A',start:3,field:'H',sync:'A1',note:'Uses the whole date column, including rows beyond the old 12,637-row limit. Spend 0 is valid; blank spend is missing.',action:'Check the Meta ad export and its refresh/last-updated message.'},
  {id:'meta_platform',name:'Meta platforms',sheet:raw,date:'AM',start:3,field:'AN',sync:'AM1',note:'One platform/placement dataset check, including Facebook and Instagram.',action:'Check the platform/placement export and its refresh/last-updated message.'},
- {id:'report_ga4',name:'Dashboard source - GA4 performance',sheet:report,date:'FJ',start:9,field:'FK',note:'Checks the all-date GA4 block used by the dashboard.',action:'If raw GA4 is current, check FJ:FU reporting formulas.'},
+ {id:'report_ga4',name:'Dashboard source - GA4 performance',sheet:raw,date:'AX',start:3,field:'AY',note:'Checks the raw all-date GA4 data used by the dashboard.',action:'Check the AX:BI raw GA4 export.'},
  {id:'pages',name:'Page analysis - daily pages',sheet:'D by D Pages Analysis',date:'A',start:3,field:'C',sync:'A1',note:'Uses all available date rows; a refresh banner alone is not activity-date proof.',action:'Check the page-level GA4 export and page analysis importer.'},
  {id:'regions',name:'GA4 - regions analysis',sheet:'Regions Analysis',date:'A',start:2,field:'C',note:'Checks dated region rows. Not every region must generate activity every day.',action:'Check region-level GA4 import and derived formulas.'},
  {id:'inventory',name:'Inventory analysis - current stock snapshot',sheet:inv,kind:'inventory',note:'Active, tracked variants need a today-dated Last Shopify update (J) and numeric stock (G). Zero stock is valid. This date is not an independently verified import heartbeat.',action:'Refresh inventory and review variants missing today-dated stock.'},

@@ -38,12 +38,13 @@ async function readCreativeSnapshot(env,business) {
         const mapping=parseWebsiteMapping((await read('Website Mapping and Metrics','A1:G180')).rows);
         if(!mapping.has('creativeAnalysis.range'))throw Error('Creative Analysis mapping is missing.');
         const range=mapRange(mapping,'creativeAnalysis.range');
-        const [{rows:raw,fallback,capturedAt},lengthRows]=await Promise.all([
+        const [{rows:sourceRows,fallback,capturedAt},lengthRows]=await Promise.all([
           read(range.sheet,range.value),
           readPublicSheetOriginal(business.spreadsheetId,'Raw Ga4 & Meta Ads Data','A2:AF',false,'select G, max(AF), min(AF) where G is not null and AF > 0 group by G').catch(error=>{console.warn('[creative-lengths]',error.message);return [];})
         ]);
+        const raw=range.sheet===RAW_MARKETING_SHEET?rawCreativeSourceRows(sourceRows):sourceRows;
         const videoLengths=creativeVideoLengthMap(lengthRows);
-        if(raw.some(r=>r.some(v=>/^#(REF!|VALUE!|ERROR!|N\/A)/.test(String(v)))))throw Error('The creative reporting formula needs attention. Check the mapped table in Meta & GA4 Reporting.');
+        if(raw.some(r=>r.some(v=>/^#(REF!|VALUE!|ERROR!|N\/A)/.test(String(v)))))throw Error('The creative reporting formula needs attention. Check the mapped raw source.');
         // Google GViz may omit or coerce the first header row. The sheet's
         // table layout is fixed within the mapped range; identify whether row zero is data
         // by its actual order-date and Ad ID instead of guessing header text.

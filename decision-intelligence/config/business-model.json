@@ -1022,1372 +1022,1524 @@
       "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
     },
     {
-      "source": "Meta & GA4 Reporting",
+      "source": "Raw Ga4 & Meta Ads Data",
       "column": "A",
-      "headerRow": 8,
+      "headerRow": 2,
       "label": "Date",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "A"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "B",
-      "headerRow": 8,
-      "label": "Spend (EGP)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "C",
-      "headerRow": 8,
-      "label": "Outbound clicks",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "D",
-      "headerRow": 8,
-      "label": "Landing views",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "E",
-      "headerRow": 8,
-      "label": "Add to cart",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "F",
-      "headerRow": 8,
-      "label": "Checkouts",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "G",
-      "headerRow": 8,
-      "label": "Purchases",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
+      "source": "Raw Ga4 & Meta Ads Data",
       "column": "H",
-      "headerRow": 8,
-      "label": "Messages",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "headerRow": 2,
+      "label": "Spend (EGP)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "B"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "I",
-      "headerRow": 8,
-      "label": "3s video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "J",
-      "headerRow": 8,
-      "label": "Video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
+      "source": "Raw Ga4 & Meta Ads Data",
       "column": "K",
-      "headerRow": 8,
-      "label": "Post engagements",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "headerRow": 2,
+      "label": "Outbound clicks",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "C"
     },
     {
-      "source": "Meta & GA4 Reporting",
+      "source": "Raw Ga4 & Meta Ads Data",
       "column": "L",
-      "headerRow": 8,
-      "label": "Link CTR (est.)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "headerRow": 2,
+      "label": "Landing views",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "D"
     },
     {
-      "source": "Meta & GA4 Reporting",
+      "source": "Raw Ga4 & Meta Ads Data",
       "column": "M",
-      "headerRow": 8,
-      "label": "CPM (est.)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "headerRow": 2,
+      "label": "Add to cart",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "E"
     },
     {
-      "source": "Meta & GA4 Reporting",
+      "source": "Raw Ga4 & Meta Ads Data",
       "column": "O",
-      "headerRow": 8,
-      "label": "Date",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "headerRow": 2,
+      "label": "Checkouts",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "F"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "P",
-      "headerRow": 8,
-      "label": "Campaign",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "N",
+      "headerRow": 2,
+      "label": "Purchases",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "G"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "Q",
-      "headerRow": 8,
-      "label": "Campaign ID",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "R",
-      "headerRow": 8,
-      "label": "Spend (EGP)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "S",
-      "headerRow": 8,
-      "label": "Outbound clicks",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "T",
-      "headerRow": 8,
-      "label": "Landing views",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "U",
-      "headerRow": 8,
-      "label": "Add to cart",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
+      "source": "Raw Ga4 & Meta Ads Data",
       "column": "V",
-      "headerRow": 8,
-      "label": "Checkouts",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "headerRow": 2,
+      "label": "Messages",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "H"
     },
     {
-      "source": "Meta & GA4 Reporting",
+      "source": "Raw Ga4 & Meta Ads Data",
       "column": "W",
-      "headerRow": 8,
-      "label": "Purchases",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "X",
-      "headerRow": 8,
-      "label": "Messages",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "Y",
-      "headerRow": 8,
+      "headerRow": 2,
       "label": "3s video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "I"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "Z",
-      "headerRow": 8,
-      "label": "Video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AA",
-      "headerRow": 8,
-      "label": "Post engagements",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AB",
-      "headerRow": 8,
-      "label": "Link CTR (est.)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
+      "source": "Raw Ga4 & Meta Ads Data",
       "column": "AC",
-      "headerRow": 8,
-      "label": "CPM (est.)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AE",
-      "headerRow": 8,
-      "label": "Date",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AF",
-      "headerRow": 8,
-      "label": "Platform",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AG",
-      "headerRow": 8,
-      "label": "Placement",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AH",
-      "headerRow": 8,
-      "label": "Spend (EGP)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AI",
-      "headerRow": 8,
-      "label": "Landing views",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AJ",
-      "headerRow": 8,
-      "label": "Purchases",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AU",
-      "headerRow": 8,
-      "label": "Date",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AV",
-      "headerRow": 8,
-      "label": "Ad set",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AW",
-      "headerRow": 8,
-      "label": "Ad",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AX",
-      "headerRow": 8,
-      "label": "Ad ID",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AY",
-      "headerRow": 8,
-      "label": "Spend (EGP)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "AZ",
-      "headerRow": 8,
-      "label": "Outbound clicks",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BA",
-      "headerRow": 8,
-      "label": "Landing views",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BB",
-      "headerRow": 8,
-      "label": "Add to cart",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BC",
-      "headerRow": 8,
-      "label": "Checkouts",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BD",
-      "headerRow": 8,
-      "label": "Purchases",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BE",
-      "headerRow": 8,
-      "label": "Messages",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BF",
-      "headerRow": 8,
-      "label": "3s video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BG",
-      "headerRow": 8,
+      "headerRow": 2,
       "label": "Video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "J"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "BH",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AD",
+      "headerRow": 2,
       "label": "Post engagements",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "K"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "BI",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "J",
+      "headerRow": 2,
       "label": "Link CTR (est.)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "L"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "BJ",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "I",
+      "headerRow": 2,
       "label": "CPM (est.)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "M"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "BK",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "A",
+      "headerRow": 2,
       "label": "Date",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "O"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "BL",
-      "headerRow": 8,
-      "label": "Sessions",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BM",
-      "headerRow": 8,
-      "label": "Engaged sessions",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BN",
-      "headerRow": 8,
-      "label": "Add to cart",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BO",
-      "headerRow": 8,
-      "label": "Checkouts",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BP",
-      "headerRow": 8,
-      "label": "User engagement (s)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BQ",
-      "headerRow": 8,
-      "label": "Avg session (s)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BR",
-      "headerRow": 8,
-      "label": "Views / session",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BS",
-      "headerRow": 8,
-      "label": "Bounce rate",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BT",
-      "headerRow": 8,
-      "label": "Avg engaged time (s)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BW",
-      "headerRow": 8,
-      "label": "Date",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BX",
-      "headerRow": 8,
-      "label": "Region",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BY",
-      "headerRow": 8,
-      "label": "Sessions",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "BZ",
-      "headerRow": 8,
-      "label": "Engaged sessions",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CA",
-      "headerRow": 8,
-      "label": "Add to cart",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CB",
-      "headerRow": 8,
-      "label": "Checkouts",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CC",
-      "headerRow": 8,
-      "label": "User engagement (s)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CD",
-      "headerRow": 8,
-      "label": "Avg session (s)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CE",
-      "headerRow": 8,
-      "label": "Views / session",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CF",
-      "headerRow": 8,
-      "label": "Bounce rate",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CG",
-      "headerRow": 8,
-      "label": "Avg engaged time (s)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CL",
-      "headerRow": 8,
-      "label": "Date",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CM",
-      "headerRow": 8,
-      "label": "Ad export spend (EGP)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CN",
-      "headerRow": 8,
-      "label": "Placement export spend (EGP)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CO",
-      "headerRow": 8,
-      "label": "Difference (EGP)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CQ",
-      "headerRow": 8,
-      "label": "Date",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CR",
-      "headerRow": 8,
-      "label": "Ad Name",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CS",
-      "headerRow": 8,
-      "label": "Ad Id",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CT",
-      "headerRow": 8,
-      "label": "Amount spent",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CU",
-      "headerRow": 8,
-      "label": "CPM (estimated)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CV",
-      "headerRow": 8,
-      "label": "CTR (link, estimated)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CW",
-      "headerRow": 8,
-      "label": "Purchases",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CX",
-      "headerRow": 8,
-      "label": "Latest creative thumbnail URL",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "CZ",
-      "headerRow": 8,
-      "label": "Messaging conversations started",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DA",
-      "headerRow": 8,
-      "label": "3-second video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DB",
-      "headerRow": 8,
-      "label": "Video plays at 25%",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DC",
-      "headerRow": 8,
-      "label": "Video plays at 50%",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DD",
-      "headerRow": 8,
-      "label": "Video plays at 75%",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DE",
-      "headerRow": 8,
-      "label": "Video plays at 100%",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DF",
-      "headerRow": 8,
-      "label": "Video average play time",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DG",
-      "headerRow": 8,
-      "label": "Video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DI",
-      "headerRow": 8,
-      "label": "Post engagements",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DJ",
-      "headerRow": 8,
-      "label": "Creative Facebook URL",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DK",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "B",
+      "headerRow": 2,
       "label": "Campaign",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "P"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "DL",
-      "headerRow": 8,
-      "label": "Ad set",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DM",
-      "headerRow": 8,
-      "label": "Outbound clicks",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DN",
-      "headerRow": 8,
-      "label": "Estimated impressions",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DO",
-      "headerRow": 8,
-      "label": "Estimated link clicks",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DQ",
-      "headerRow": 8,
-      "label": "Video time weighting plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DR",
-      "headerRow": 8,
-      "label": "CTR weighting impressions",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DS",
-      "headerRow": 8,
-      "label": "Contribution % to Purchases",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DT",
-      "headerRow": 8,
-      "label": "Campaign objective",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DU",
-      "headerRow": 8,
-      "label": "Ad delivery",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DW",
-      "headerRow": 8,
-      "label": "Day",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DX",
-      "headerRow": 8,
-      "label": "Campaign name",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "DY",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "C",
+      "headerRow": 2,
       "label": "Campaign ID",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "Q"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "DZ",
-      "headerRow": 8,
-      "label": "Adset Name",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "H",
+      "headerRow": 2,
+      "label": "Spend (EGP)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "R"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "EA",
-      "headerRow": 8,
-      "label": "Adset Id",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EB",
-      "headerRow": 8,
-      "label": "Ad Name",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EC",
-      "headerRow": 8,
-      "label": "Ad Id",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "ED",
-      "headerRow": 8,
-      "label": "Amount spent",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EE",
-      "headerRow": 8,
-      "label": "CPM (cost per 1,000 impressions)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EF",
-      "headerRow": 8,
-      "label": "CTR (link click-through rate)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EG",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "K",
+      "headerRow": 2,
       "label": "Outbound clicks",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "S"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "EH",
-      "headerRow": 8,
-      "label": "Landing page views",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "L",
+      "headerRow": 2,
+      "label": "Landing views",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "T"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "EI",
-      "headerRow": 8,
-      "label": "Adds to cart",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "M",
+      "headerRow": 2,
+      "label": "Add to cart",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "U"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "EJ",
-      "headerRow": 8,
-      "label": "Purchases",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EK",
-      "headerRow": 8,
-      "label": "Checkouts Initiated",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EL",
-      "headerRow": 8,
-      "label": "Objective",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EM",
-      "headerRow": 8,
-      "label": "Creative image url",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EN",
-      "headerRow": 8,
-      "label": "Creative Facebook URL",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EO",
-      "headerRow": 8,
-      "label": "Campaign delivery",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EP",
-      "headerRow": 8,
-      "label": "Ad set delivery",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EQ",
-      "headerRow": 8,
-      "label": "Ad delivery",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "ER",
-      "headerRow": 8,
-      "label": "Messaging conversations started",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "ES",
-      "headerRow": 8,
-      "label": "3-second video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "ET",
-      "headerRow": 8,
-      "label": "Video plays at 25%",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EU",
-      "headerRow": 8,
-      "label": "Video plays at 50%",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EV",
-      "headerRow": 8,
-      "label": "Video plays at 75%",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EW",
-      "headerRow": 8,
-      "label": "Video plays at 100%",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EX",
-      "headerRow": 8,
-      "label": "Video average play time",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EY",
-      "headerRow": 8,
-      "label": "Video plays",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "EZ",
-      "headerRow": 8,
-      "label": "Post engagements",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FB",
-      "headerRow": 8,
-      "label": "Day",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FC",
-      "headerRow": 8,
-      "label": "Amount spent",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FD",
-      "headerRow": 8,
-      "label": "CTR (link click-through rate)",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FE",
-      "headerRow": 8,
-      "label": "Landing page views",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FF",
-      "headerRow": 8,
-      "label": "Purchases",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FG",
-      "headerRow": 8,
-      "label": "Platform",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FH",
-      "headerRow": 8,
-      "label": "Placement",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FJ",
-      "headerRow": 8,
-      "label": "Day",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FK",
-      "headerRow": 8,
-      "label": "Sessions",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FL",
-      "headerRow": 8,
-      "label": "Engaged sessions",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FM",
-      "headerRow": 8,
-      "label": "Add to carts",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
-    },
-    {
-      "source": "Meta & GA4 Reporting",
-      "column": "FN",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "O",
+      "headerRow": 2,
       "label": "Checkouts",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "V"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "FO",
-      "headerRow": 8,
-      "label": "Average session duration",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "N",
+      "headerRow": 2,
+      "label": "Purchases",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "W"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "FP",
-      "headerRow": 8,
-      "label": "Views per session",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "V",
+      "headerRow": 2,
+      "label": "Messages",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "X"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "FQ",
-      "headerRow": 8,
-      "label": "User engagement",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "W",
+      "headerRow": 2,
+      "label": "3s video plays",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "Y"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "FR",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AC",
+      "headerRow": 2,
+      "label": "Video plays",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "Z"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AD",
+      "headerRow": 2,
+      "label": "Post engagements",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AA"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "J",
+      "headerRow": 2,
+      "label": "Link CTR (est.)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AB"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "I",
+      "headerRow": 2,
+      "label": "CPM (est.)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AC"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AM",
+      "headerRow": 2,
+      "label": "Date",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AE"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AR",
+      "headerRow": 2,
+      "label": "Platform",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AF"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AS",
+      "headerRow": 2,
+      "label": "Placement",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AG"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AN",
+      "headerRow": 2,
+      "label": "Spend (EGP)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AH"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AP",
+      "headerRow": 2,
+      "label": "Landing views",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AI"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AQ",
+      "headerRow": 2,
+      "label": "Purchases",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AJ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "A",
+      "headerRow": 2,
+      "label": "Date",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AU"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "D",
+      "headerRow": 2,
+      "label": "Ad set",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AV"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "F",
+      "headerRow": 2,
+      "label": "Ad",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AW"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "G",
+      "headerRow": 2,
+      "label": "Ad ID",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AX"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "H",
+      "headerRow": 2,
+      "label": "Spend (EGP)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AY"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "K",
+      "headerRow": 2,
+      "label": "Outbound clicks",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "AZ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "L",
+      "headerRow": 2,
+      "label": "Landing views",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BA"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "M",
+      "headerRow": 2,
+      "label": "Add to cart",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BB"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "O",
+      "headerRow": 2,
+      "label": "Checkouts",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BC"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "N",
+      "headerRow": 2,
+      "label": "Purchases",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BD"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "V",
+      "headerRow": 2,
+      "label": "Messages",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BE"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "W",
+      "headerRow": 2,
+      "label": "3s video plays",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BF"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AC",
+      "headerRow": 2,
+      "label": "Video plays",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BG"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AD",
+      "headerRow": 2,
+      "label": "Post engagements",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BH"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "J",
+      "headerRow": 2,
+      "label": "Link CTR (est.)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BI"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "I",
+      "headerRow": 2,
+      "label": "CPM (est.)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BJ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AX",
+      "headerRow": 2,
+      "label": "Date",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BK"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AY",
+      "headerRow": 2,
+      "label": "Sessions",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BL"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AZ",
+      "headerRow": 2,
+      "label": "Engaged sessions",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BM"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BA",
+      "headerRow": 2,
+      "label": "Add to cart",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BN"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BB",
+      "headerRow": 2,
+      "label": "Checkouts",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BO"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BE",
+      "headerRow": 2,
+      "label": "User engagement (s)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BP"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BC",
+      "headerRow": 2,
+      "label": "Avg session (s)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BQ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BD",
+      "headerRow": 2,
+      "label": "Views / session",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BR"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BF",
+      "headerRow": 2,
       "label": "Bounce rate",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BS"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "FS",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BH",
+      "headerRow": 2,
+      "label": "Avg engaged time (s)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BT"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AX",
+      "headerRow": 2,
+      "label": "Date",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BW"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BG",
+      "headerRow": 2,
       "label": "Region",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BX"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "FT",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AY",
+      "headerRow": 2,
+      "label": "Sessions",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BY"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AZ",
+      "headerRow": 2,
+      "label": "Engaged sessions",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "BZ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BA",
+      "headerRow": 2,
+      "label": "Add to cart",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CA"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BB",
+      "headerRow": 2,
+      "label": "Checkouts",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CB"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BE",
+      "headerRow": 2,
+      "label": "User engagement (s)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CC"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BC",
+      "headerRow": 2,
+      "label": "Avg session (s)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CD"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BD",
+      "headerRow": 2,
+      "label": "Views / session",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CE"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BF",
+      "headerRow": 2,
+      "label": "Bounce rate",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CF"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BH",
+      "headerRow": 2,
+      "label": "Avg engaged time (s)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CG"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "A",
+      "headerRow": 2,
+      "label": "Date",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CL"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "H",
+      "headerRow": 2,
+      "label": "Ad export spend (EGP)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CM"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AN",
+      "headerRow": 2,
+      "label": "Placement export spend (EGP)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CN"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "H",
+      "headerRow": 2,
+      "label": "Difference (EGP)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CO"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "A",
+      "headerRow": 2,
+      "label": "Date",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CQ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "F",
+      "headerRow": 2,
+      "label": "Ad Name",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CR"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "G",
+      "headerRow": 2,
+      "label": "Ad Id",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CS"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "H",
+      "headerRow": 2,
+      "label": "Amount spent",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CT"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "I",
+      "headerRow": 2,
+      "label": "CPM (estimated)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CU"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "J",
+      "headerRow": 2,
+      "label": "CTR (link, estimated)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CV"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "N",
+      "headerRow": 2,
+      "label": "Purchases",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CW"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "Q",
+      "headerRow": 2,
+      "label": "Latest creative thumbnail URL",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CX"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "V",
+      "headerRow": 2,
+      "label": "Messaging conversations started",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "CZ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "W",
+      "headerRow": 2,
+      "label": "3-second video plays",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DA"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "X",
+      "headerRow": 2,
+      "label": "Video plays at 25%",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DB"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "Y",
+      "headerRow": 2,
+      "label": "Video plays at 50%",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DC"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "Z",
+      "headerRow": 2,
+      "label": "Video plays at 75%",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DD"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AA",
+      "headerRow": 2,
+      "label": "Video plays at 100%",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DE"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AB",
+      "headerRow": 2,
+      "label": "Video average play time",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DF"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AC",
+      "headerRow": 2,
+      "label": "Video plays",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DG"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AD",
+      "headerRow": 2,
+      "label": "Post engagements",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DI"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "R",
+      "headerRow": 2,
+      "label": "Creative Facebook URL",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DJ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "B",
+      "headerRow": 2,
+      "label": "Campaign",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DK"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "D",
+      "headerRow": 2,
+      "label": "Ad set",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DL"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "K",
+      "headerRow": 2,
+      "label": "Outbound clicks",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DM"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "H",
+      "headerRow": 2,
+      "label": "Estimated impressions",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DN"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "H",
+      "headerRow": 2,
+      "label": "Estimated link clicks",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DO"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AC",
+      "headerRow": 2,
+      "label": "Video time weighting plays",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DQ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "H",
+      "headerRow": 2,
+      "label": "CTR weighting impressions",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DR"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "N",
+      "headerRow": 2,
+      "label": "Contribution % to Purchases",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DS"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "P",
+      "headerRow": 2,
+      "label": "Campaign objective",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DT"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "U",
+      "headerRow": 2,
+      "label": "Ad delivery",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DU"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "A",
+      "headerRow": 2,
+      "label": "Day",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DW"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "B",
+      "headerRow": 2,
+      "label": "Campaign name",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DX"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "C",
+      "headerRow": 2,
+      "label": "Campaign ID",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DY"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "D",
+      "headerRow": 2,
+      "label": "Adset Name",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "DZ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "E",
+      "headerRow": 2,
+      "label": "Adset Id",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EA"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "F",
+      "headerRow": 2,
+      "label": "Ad Name",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EB"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "G",
+      "headerRow": 2,
+      "label": "Ad Id",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EC"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "H",
+      "headerRow": 2,
+      "label": "Amount spent",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "ED"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "I",
+      "headerRow": 2,
+      "label": "CPM (cost per 1,000 impressions)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EE"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "J",
+      "headerRow": 2,
+      "label": "CTR (link click-through rate)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EF"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "K",
+      "headerRow": 2,
+      "label": "Outbound clicks",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EG"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "L",
+      "headerRow": 2,
+      "label": "Landing page views",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EH"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "M",
+      "headerRow": 2,
+      "label": "Adds to cart",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EI"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "N",
+      "headerRow": 2,
+      "label": "Purchases",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EJ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "O",
+      "headerRow": 2,
+      "label": "Checkouts Initiated",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EK"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "P",
+      "headerRow": 2,
+      "label": "Objective",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EL"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "Q",
+      "headerRow": 2,
+      "label": "Creative image url",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EM"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "R",
+      "headerRow": 2,
+      "label": "Creative Facebook URL",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EN"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "S",
+      "headerRow": 2,
+      "label": "Campaign delivery",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EO"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "T",
+      "headerRow": 2,
+      "label": "Ad set delivery",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EP"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "U",
+      "headerRow": 2,
+      "label": "Ad delivery",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EQ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "V",
+      "headerRow": 2,
+      "label": "Messaging conversations started",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "ER"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "W",
+      "headerRow": 2,
+      "label": "3-second video plays",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "ES"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "X",
+      "headerRow": 2,
+      "label": "Video plays at 25%",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "ET"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "Y",
+      "headerRow": 2,
+      "label": "Video plays at 50%",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EU"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "Z",
+      "headerRow": 2,
+      "label": "Video plays at 75%",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EV"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AA",
+      "headerRow": 2,
+      "label": "Video plays at 100%",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EW"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AB",
+      "headerRow": 2,
+      "label": "Video average play time",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EX"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AC",
+      "headerRow": 2,
+      "label": "Video plays",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EY"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AD",
+      "headerRow": 2,
+      "label": "Post engagements",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "EZ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AM",
+      "headerRow": 2,
+      "label": "Day",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FB"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AN",
+      "headerRow": 2,
+      "label": "Amount spent",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FC"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AO",
+      "headerRow": 2,
+      "label": "CTR (link click-through rate)",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FD"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AP",
+      "headerRow": 2,
+      "label": "Landing page views",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FE"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AQ",
+      "headerRow": 2,
+      "label": "Purchases",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FF"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AR",
+      "headerRow": 2,
+      "label": "Platform",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FG"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AS",
+      "headerRow": 2,
+      "label": "Placement",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FH"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AX",
+      "headerRow": 2,
+      "label": "Day",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FJ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AY",
+      "headerRow": 2,
+      "label": "Sessions",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FK"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "AZ",
+      "headerRow": 2,
+      "label": "Engaged sessions",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FL"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BA",
+      "headerRow": 2,
+      "label": "Add to carts",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FM"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BB",
+      "headerRow": 2,
+      "label": "Checkouts",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FN"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BC",
+      "headerRow": 2,
+      "label": "Average session duration",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FO"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BD",
+      "headerRow": 2,
+      "label": "Views per session",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FP"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BE",
+      "headerRow": 2,
+      "label": "User engagement",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FQ"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BF",
+      "headerRow": 2,
+      "label": "Bounce rate",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FR"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BG",
+      "headerRow": 2,
+      "label": "Region",
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FS"
+    },
+    {
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BH",
+      "headerRow": 2,
       "label": "Average Engaged time per session",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FT"
     },
     {
-      "source": "Meta & GA4 Reporting",
-      "column": "FU",
-      "headerRow": 8,
+      "source": "Raw Ga4 & Meta Ads Data",
+      "column": "BI",
+      "headerRow": 2,
       "label": "Unify GA4 and Bosta Region Naming",
-      "status": "observed_header",
-      "definition": "Source label only. Business eligibility and reconciliation require review.",
-      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit"
+      "status": "raw_source_compatibility_field",
+      "definition": "Source label only. Business eligibility and reconciliation require review. Source remapped to the raw column; legacy grouping, deduplication and weighted calculations are retained in the dashboard adapter. The legacy view column is provenance only, not a sheet read.",
+      "sourceUrl": "https://docs.google.com/spreadsheets/d/1bWPoTD6FZ7vr2cfYcxxvXSbehhEwqWamao5Vgu5kR3E/edit",
+      "legacyViewColumn": "FU"
     },
     {
       "source": "Price History",

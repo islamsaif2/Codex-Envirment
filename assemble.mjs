@@ -21,3 +21,5 @@ await import('./enhance-decision-intelligence.mjs');
 await import('./enhance-repeat-purchases.mjs');
 await import('./enhance-data-health.mjs');
 await import('./enhance-paid-organic.mjs');
+
+await import('./enhance-raw-sources.mjs');
